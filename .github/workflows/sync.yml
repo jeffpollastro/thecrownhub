@@ -1,0 +1,70 @@
+# Fills the score database on its own, twice a day. The site reads the database live,
+# so nothing needs to be rebuilt: new scores show up within a couple of minutes.
+#
+#   11:00 pm Eastern  after the night's games, for schools that report right away
+#    1:00 pm Eastern  next day, for schools that report late, and for postponements announced in the morning
+#
+# GitHub runs scheduled jobs in UTC and can start them 5 to 20 minutes late. During daylight time
+# (summer, off-season) each run lands an hour later. Run it by hand any time from the Actions tab
+# ("Score sync" > "Run workflow"), or keep double-clicking "Run Schedule Sync" on the Mac.
+#
+# Keys come from the repository's secrets (SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_KEY),
+# never from files in the repository. Rosters are left out on purpose: names are checked by hand
+# against each school's official roster before they go in.
+name: Score sync
+
+on:
+  schedule:
+    - cron: "0 4 * * *"   # 11:00 pm Eastern Standard Time
+    - cron: "0 18 * * *"  # 1:00 pm Eastern Standard Time
+  workflow_dispatch:
+
+concurrency:
+  group: score-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: sync
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: sync/package-lock.json
+      - run: npm ci
+
+      - name: Schedules from LehighValleyLive
+        run: node sync-schedules.js 2>&1 | tee schedules.txt
+
+      # Runs even if the schedule step had trouble, so District XI scores always get their turn.
+      - name: Scores from District XI (official record, runs last)
+        if: always()
+        run: node sync-scores.js 2>&1 | tee scores.txt
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## Scores from District XI"
+            echo '```'
+            cat scores.txt 2>/dev/null || echo "Did not run."
+            echo '```'
+            echo "## Schedules from LehighValleyLive"
+            echo '```'
+            tail -n 40 schedules.txt 2>/dev/null || echo "Did not run."
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

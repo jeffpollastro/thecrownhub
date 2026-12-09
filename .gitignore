@@ -9,3 +9,5 @@ playwright-report/
 /mockup.html
 /assets/
 /_legacy_college/
+.env
+/sync/season-archives/

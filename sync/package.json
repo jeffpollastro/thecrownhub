@@ -1,0 +1,13 @@
+{
+  "name": "crown-hub-schedule-sync",
+  "version": "1.0.0",
+  "description": "Syncs Crown Hub high school basketball schedules from LehighValleyLive to Supabase",
+  "main": "sync-schedules.js",
+  "scripts": {
+    "sync": "node sync-schedules.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "dotenv": "^16.0.0"
+  }
+}
