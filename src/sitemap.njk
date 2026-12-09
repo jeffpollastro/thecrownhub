@@ -1,0 +1,14 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{#- school pages are listed from the school list below, so every one of the seven is included #}
+{%- for p in collections.all %}{% if p.url and not p.data.draft and not (p.url.startsWith("/schools/") and p.url != "/schools/") %}
+  <url><loc>{{ p.url | absUrl(site.url) }}</loc>{% if p.data.layout == "post.njk" %}<lastmod>{{ p.date | isoDate }}</lastmod>{% endif %}</url>
+{%- endif %}{% endfor %}
+{%- for s in schools %}
+  <url><loc>{{ ("/schools/" + s.slug + "/") | absUrl(site.url) }}</loc></url>
+{%- endfor %}
+</urlset>
