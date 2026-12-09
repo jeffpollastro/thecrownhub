@@ -50,3 +50,21 @@ test('old Weblium links forward', async ({ page }) => {
   await page.goto('/blog/pocono-mountain-east-cardinals-basketball-senior-spotlight-and-new-leadership/');
   await expect(page).toHaveURL(/\/news\/pocono-mountain-east-cardinals/);
 });
+
+test('school page switches team and looks back at past seasons', async ({ page }) => {
+  await page.goto('/schools/pocono-mountain-west/');
+  await expect(page.locator('#ledger li.w, #ledger li.l, #ledger li.u').first()).toBeVisible();
+  await page.click('[data-sg=G]');
+  await expect(page.locator('#seasonH')).toHaveText(/girls season/i);
+  await expect(page).toHaveURL(/team=girls/);
+  await page.selectOption('#shSeason', '2024-2025');
+  await expect(page.locator('#seasonH')).toHaveText(/2024-25 girls season/i);
+  await expect(page).toHaveURL(/season=2024-2025/);
+  await expect(page.locator('#ledger li.w, #ledger li.l').first()).toBeVisible(); // a finished season has results
+  await expect(page.locator('#roster li:not(.loading)').first()).toBeVisible();
+  // a shared link opens the same view
+  await page.goto('/schools/stroudsburg/?team=girls&season=2019-2020');
+  await expect(page.locator('#shSeason')).toHaveValue('2019-2020');
+  await expect(page.locator('[data-sg=G]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#ledger li.w, #ledger li.l').first()).toBeVisible();
+});

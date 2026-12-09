@@ -63,20 +63,21 @@ async function sb(path, params) {
 }
 // Keep a copy for two minutes so moving between pages is instant
 async function cached(key, fn) {
-  const k = "ch:" + CFG.season + ":" + key;
+  const k = "ch:" + key;
   try { const c = JSON.parse(sessionStorage.getItem(k)); if (c && Date.now() - c.t < 120000) return c.v; } catch (_) {}
   const v = await fn();
   try { sessionStorage.setItem(k, JSON.stringify({ t: Date.now(), v })); } catch (_) {}
   return v;
 }
-const loadRows = () => cached("schedules", () => sb("schedules", {
+// Any season can be loaded; school pages let visitors look back to 2019-20.
+const loadRows = (season = CFG.season) => cached(season + ":schedules", () => sb("schedules", {
   select: "team_id,gender,game_date,game_time,opponent,is_home,outcome,home_score,away_score",
-  season: "eq." + CFG.season,
+  season: "eq." + season,
   team_id: "in.(" + Object.keys(BY_TEAM).join(",") + ")",
   order: "game_date.asc,game_time.asc",
 }));
-const loadRoster = (teamId) => cached("roster:" + teamId, () => sb("rosters", {
-  select: "name,grade,jersey,position", team_id: "eq." + teamId, season: "eq." + CFG.season, order: "name.asc",
+const loadRoster = (teamId, season = CFG.season) => cached(season + ":roster:" + teamId, () => sb("rosters", {
+  select: "name,grade,jersey,position", team_id: "eq." + teamId, season: "eq." + season, order: "name.asc",
 }));
 
 // One row per team per game, so a game between two Monroe schools appears twice: merge those.
@@ -259,10 +260,35 @@ function schoolsView() {
 }
 
 /* ---------- one school ---------- */
-let schoolG = "B";
-const rosterCache = {};
+// Team and season live in the address (?team=girls&season=2024-2025) so a shared link opens the same view
+const FIRST_SEASON = 2019; // the database goes back to 2019-20
+const Q = new URLSearchParams(location.search);
+let schoolG = Q.get("team") === "girls" ? "G" : "B";
+const SEASONS = (() => { const last = Number(CFG.season.slice(0, 4)), out = []; for (let y = last; y >= FIRST_SEASON; y--) out.push(y + "-" + (y + 1)); return out; })();
+let season = PAGE === "school" && SEASONS.includes(Q.get("season")) ? Q.get("season") : CFG.season;
+const seasonLabel = (se) => se.slice(0, 5) + se.slice(7);
+const isPast = () => season !== CFG.season;
+function setAddress() {
+  const u = new URL(location.href);
+  schoolG === "G" ? u.searchParams.set("team", "girls") : u.searchParams.delete("team");
+  isPast() ? u.searchParams.set("season", season) : u.searchParams.delete("season");
+  history.replaceState(null, "", u);
+}
+async function changeSeason(se) {
+  season = se;
+  setAddress();
+  $("ledger").innerHTML = '<li class="loading">Loading the ' + seasonLabel(se) + ' schedule&hellip;</li>';
+  try { G = toGames(await loadRows(se)); render(); }
+  catch (e) { $("ledger").innerHTML = '<li class="loading err">That season could not load. Try again in a minute.</li>'; }
+}
 function schoolView() {
   const id = document.body.dataset.school, s = S[id];
+  const sel = $("shSeason");
+  if (sel && !sel.options.length) {
+    sel.innerHTML = SEASONS.map((se) => `<option value="${se}">${seasonLabel(se)} season${se === CFG.season ? " (now)" : ""}</option>`).join("");
+    sel.addEventListener("change", (e) => changeSeason(e.target.value));
+  }
+  if (sel) sel.value = season;
   const T = table(schoolG), me = T.find((o) => o.id === id), rk = T.filter((o) => S[o.id].epc).findIndex((o) => o.id === id) + 1;
   const ord = (n) => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
   const stat = (l, v, sm) => `<div class="hs"><span>${l}</span><b>${v}</b>${sm ? `<small>${sm}</small>` : ""}</div>`;
@@ -271,19 +297,22 @@ function schoolView() {
   $("shStats").innerHTML = (s.epc ? stat("Division", me.dw + "-" + me.dl, me.dw + me.dl ? ord(rk) + " in Monroe" : "") + stat("Conference", me.cw + "-" + me.cl) : "") + stat("Overall", me.w + "-" + me.l, me.gp ? sgn(me.df) + " diff" : "");
   const btn = $("myBtn"); btn.setAttribute("aria-pressed", my === id); btn.innerHTML = my === id ? "&#9733; My school" : "&#9734; Make this my school";
   const gs = G.filter((x) => x.g === schoolG && (x.a === id || x.h === id));
-  $("seasonH").textContent = gName(schoolG) + " season";
+  $("seasonH").textContent = (isPast() ? seasonLabel(season) + " " + gName(schoolG).toLowerCase() : gName(schoolG)) + " season";
+  $("rosterH") && ($("rosterH").textContent = isPast() ? seasonLabel(season) + " roster" : "Roster");
   $("seasonRec").textContent = me.w + "-" + me.l + " overall";
   $("form").innerHTML = gs.map((x) => { const home = x.h === id, us = home ? x.hs : x.as, them = home ? x.as : x.hs; const c = final(x) ? (us > them ? "w" : "l") : x.off ? "x" : "u"; return `<span class="fg ${c}">${c === "w" ? "W" : c === "l" ? "L" : c === "x" ? "&times;" : ""}</span>`; }).join("");
   $("ledger").innerHTML = gs.map((x) => {
     const home = x.h === id, opp = home ? x.a : x.h, us = home ? x.hs : x.as, them = home ? x.as : x.hs, f = final(x), won = f && us > them;
-    return `<li class="${f ? (won ? "w" : "l") : x.off ? "x" : "u"}"><span class="dt"><i>${fmt(x.d, { month: "short" })}</i><b>${fmt(x.d, { day: "numeric" })}</b></span>${crest(opp)}<span class="op"><b>${home ? "vs" : "at"} ${nameLink(opp)}</b><i>${kindName[kind(x)]} &middot; ${fmt(x.d, { weekday: "long" })}</i></span><span class="rs">${f ? `<em>${won ? "W" : "L"}</em><b>${us}-${them}</b>` : `<b class="t">${esc(x.nr ? "Pending" : x.time)}</b>`}</span></li>`;
+    return `<li class="${f ? (won ? "w" : "l") : x.off ? "x" : "u"}"><span class="dt"><i>${fmt(x.d, { month: "short" })}</i><b>${fmt(x.d, { day: "numeric" })}</b></span>${crest(opp)}<span class="op"><b>${home ? "vs" : "at"} ${nameLink(opp)}</b><i>${kindName[kind(x)]} &middot; ${fmt(x.d, { weekday: "long" })}</i></span><span class="rs">${f ? `<em>${won ? "W" : "L"}</em><b>${us}-${them}</b>` : `<b class="t">${esc(x.nr ? (isPast() ? "No result" : "Pending") : x.time)}</b>`}</span></li>`;
   }).join("") || '<li class="loading">No games scheduled yet.</li>';
-  if ($("roster")) showRoster(s.teams[schoolG]);
+  if ($("roster")) showRoster(s.teams[schoolG], season);
 }
-async function showRoster(teamId) {
-  const el = $("roster");
+const rosterCache = {};
+async function showRoster(teamId, se) {
+  const el = $("roster"), k = se + teamId;
   try {
-    const rows = rosterCache[teamId] || (rosterCache[teamId] = await loadRoster(teamId));
+    const rows = rosterCache[k] || (rosterCache[k] = await loadRoster(teamId, se));
+    if (se !== season || teamId !== S[document.body.dataset.school].teams[schoolG]) return; // the visitor already switched
     const num = (r) => (r.jersey == null || r.jersey === "" ? 999 : Number(r.jersey));
     const list = rows.slice().sort((a, b) => num(a) - num(b) || a.name.localeCompare(b.name));
     $("rosterCount").textContent = list.length ? list.length + " players" : "";
@@ -327,7 +356,7 @@ document.addEventListener("click", (e) => {
   if (d.g) gFilter = d.g;
   if (d.hg) { homeG = d.hg; homeTable(); return; }
   if (d.schg) schedG = d.schg;
-  if (d.sg) schoolG = d.sg;
+  if (d.sg) { schoolG = d.sg; setAddress(); }
   if (Object.keys(d).length) render();
 });
 if ($("schedSchool")) $("schedSchool").addEventListener("change", (e) => { schedS = e.target.value; render(); });
@@ -340,7 +369,7 @@ if ($("board")) {
 async function start() {
   if (!VIEWS[PAGE]) return;
   try {
-    G = toGames(await loadRows());
+    G = toGames(await loadRows(PAGE === "school" ? season : CFG.season));
     render();
   } catch (e) {
     console.error(e);
@@ -349,5 +378,5 @@ async function start() {
 }
 start();
 // Keep scores fresh on game nights
-setInterval(() => { if (!document.hidden && VIEWS[PAGE]) { try { sessionStorage.removeItem("ch:" + CFG.season + ":schedules"); } catch (_) {} start(); } }, 180000);
+setInterval(() => { if (!document.hidden && VIEWS[PAGE] && !(PAGE === "school" && isPast())) { try { sessionStorage.removeItem("ch:" + CFG.season + ":schedules"); } catch (_) {} start(); } }, 180000);
 })();

@@ -20,8 +20,11 @@ eleventyComputed:
       <div class="sh-txt">
         <p class="kick">{% if s.priv %}Private school &middot; {% endif %}{% if s.epc %}EPC Monroe division &middot; {% endif %}District XI <span id="shCls">{{ s.cls.B }}</span></p>
         <h1><span>{{ s.full }}</span><em>{{ s.mascot }}</em></h1>
-        <div class="sh-tabs" role="group" aria-label="Team">
-          <button data-sg="B" aria-pressed="true">Boys varsity</button><button data-sg="G" aria-pressed="false">Girls varsity</button>
+        <div class="sh-ctl">
+          <div class="sh-tabs" role="group" aria-label="Team">
+            <button data-sg="B" aria-pressed="true">Boys varsity</button><button data-sg="G" aria-pressed="false">Girls varsity</button>
+          </div>
+          <label class="sh-season"><span class="vh">Season</span><select id="shSeason"></select></label>
         </div>
         <div class="hstats" id="shStats"></div>
         <div class="sh-act"><button data-my="{{ s.id }}" aria-pressed="false" id="myBtn">&#9734; Make this my school</button><button data-share="1">Share this page</button><span class="toast" role="status" id="toast"></span></div>
@@ -39,7 +42,7 @@ eleventyComputed:
   </section>
   <aside>
     {%- if site.showRosters %}
-    <div class="sec-h"><h2>Roster</h2><span id="rosterCount"></span></div>
+    <div class="sec-h"><h2 id="rosterH">Roster</h2><span id="rosterCount"></span></div>
     <ul class="jerseys" id="roster"></ul>
     <p class="note">From the school's official roster.</p>
     {%- endif %}

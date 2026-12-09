@@ -271,9 +271,13 @@ td a{text-decoration:none}
 .sh-txt h1{font-family:var(--cond);font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.005em;margin-top:12px}
 .sh-txt h1 span{display:block;font-size:clamp(46px,7.6vw,104px)}
 .sh-txt h1 em{display:block;font-style:normal;color:var(--ac);font-size:clamp(30px,4.6vw,62px);margin-top:.12em;letter-spacing:.02em}
-.sh-tabs{display:flex;gap:22px;margin-top:26px;border-bottom:1px solid rgba(255,255,255,.22)}
-.sh-tabs button{background:none;border:0;padding:10px 0;margin-bottom:-1px;cursor:pointer;font-family:var(--head);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6);border-bottom:3px solid transparent}
-.sh-tabs button[aria-pressed=true]{color:#fff;border-color:var(--ac)}
+.sh-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}
+.sh-tabs{display:inline-flex;gap:4px;padding:4px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.28);border-radius:999px}
+.sh-tabs button{background:none;border:0;padding:10px 18px;border-radius:999px;cursor:pointer;font-family:var(--head);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.sh-tabs button:hover{background:rgba(255,255,255,.12)}
+.sh-tabs button[aria-pressed=true]{background:#fff;color:var(--bg)}
+.sh-season select{appearance:none;-webkit-appearance:none;cursor:pointer;font-family:var(--head);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.28) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:13px 40px 13px 18px}
+.sh-season select option{color:#111}
 .hstats{display:flex;flex-wrap:wrap;margin-top:22px}
 .hs{display:grid;align-content:start;padding-right:clamp(18px,3vw,34px);margin-right:clamp(18px,3vw,34px);border-right:1px solid rgba(255,255,255,.2)}
 .hs:last-child{border:0;margin:0;padding:0}
