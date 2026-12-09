@@ -45,7 +45,12 @@ module.exports = [
   { from: "/contacts", to: "/about/" },
 
   // Retired pages
+  { from: "/blog/1", to: "/news/" },
   { from: "/manga", to: "/" },
+  // The old Crown Store. Merch may come back later; until then the store pages go home.
+  { from: "/shop", to: "/" },
+  { from: "/shop/cat/clothes", to: "/" },
+  { from: "/shop/cat/accessories", to: "/" },
   { from: "/shop-success", to: "/" },
   { from: "/shop-cancel", to: "/" },
 ];

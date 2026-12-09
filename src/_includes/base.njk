@@ -6,7 +6,7 @@
 {%- set pageTitle = (title + " | " if title else "") + site.title + " · " + site.tagline %}
 <title>{{ pageTitle }}</title>
 <meta name="description" content="{{ summary or description or site.description }}">
-{% if not site.launched %}<meta name="robots" content="noindex">{% endif %}
+{% if not site.launched or noindex %}<meta name="robots" content="noindex">{% endif %}
 <link rel="canonical" href="{{ page.url | absUrl(site.url) }}">
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:title" content="{{ title or (site.title + ' · ' + site.tagline) }}">
