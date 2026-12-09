@@ -13,7 +13,7 @@ module.exports = {
 
   // Google Analytics 4 measurement ID (looks like "G-XXXXXXXXXX"). Visit counting only runs once launched is true
   // and this is filled in. Create it at analytics.google.com under the Crown Roots Google account.
-  ga4: "",
+  ga4: "G-Z2GZN2N8W3", // same property as the old Weblium site, so visit history continues
 
   season: "2026-2027",
   seasonLabel: "2026-27",
