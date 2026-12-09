@@ -27,6 +27,8 @@ content:
         label: Date
         type: date
         required: true
+        options:
+          format: yyyy-MM-dd # the site reads dates like 2026-12-09
       - name: draft
         label: Draft (only visible to editors until you turn this off)
         type: boolean
