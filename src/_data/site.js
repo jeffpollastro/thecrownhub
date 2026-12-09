@@ -9,7 +9,7 @@ module.exports = {
   url: "https://thecrownhub.org",
 
   // false until launch day: tells search engines not to index the preview. Flip to true when thecrownhub.org points here.
-  launched: false,
+  launched: true,
 
   // Google Analytics 4 measurement ID (looks like "G-XXXXXXXXXX"). Visit counting only runs once launched is true
   // and this is filled in. Create it at analytics.google.com under the Crown Roots Google account.
