@@ -7,6 +7,9 @@
 const CFG = JSON.parse(document.getElementById("ch-config").textContent);
 const BASE = CFG.base;
 const PAGE = document.body.dataset.page;
+// The sport this page shows (sports.js, first live one). Everything below reads it instead of assuming basketball.
+const SPORT = CFG.sport;
+const GS = Object.keys(SPORT.dxi); // the teams this sport has: ["B", "G"], or one of them
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -19,8 +22,8 @@ SCH.forEach((s) => {
   s.logo = BASE + "assets/logos/" + s.id + ".svg";
   s.url = BASE + "schools/" + s.slug + "/";
   S[s.id] = s;
-  BY_TEAM[s.teams.B] = [s.id, "B"];
-  BY_TEAM[s.teams.G] = [s.id, "G"];
+  // team id -> [school, B or G, sport], for every sport a school has teams in
+  Object.entries(s.teams).forEach(([sp, t]) => Object.entries(t).forEach(([g, tid]) => (BY_TEAM[tid] = [s.id, g, sp])));
   [s.full, s.name, ...s.dx].forEach((n) => (BY_NAME[norm(n)] = s.id));
 });
 function norm(n) { return String(n || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
@@ -46,7 +49,8 @@ const TODAY = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate
 const dt = (s) => new Date(s + "T12:00:00");
 const fmt = (s, o) => dt(s).toLocaleDateString("en-US", o);
 const fmtTime = (t) => { if (!t) return "TBA"; const [h, m] = t.split(":").map(Number); return `${h % 12 || 12}:${pad(m)} ${h < 12 ? "AM" : "PM"}`; };
-const gName = (g) => (g === "B" ? "Boys" : "Girls");
+const gName = (g) => (SPORT.label && SPORT.label[g]) || (g === "B" ? "Boys" : "Girls");
+const teamIds = () => Object.keys(BY_TEAM).filter((tid) => BY_TEAM[tid][2] === SPORT.id);
 
 /* ---------- loading ---------- */
 async function sb(path, params) {
@@ -70,11 +74,11 @@ async function cached(key, fn) {
   return v;
 }
 // Any season can be loaded; school pages let visitors look back to 2019-20.
-const loadRows = (season = CFG.season) => cached(season + ":schedules", () => sb("schedules", {
+const loadRows = (season = CFG.season) => cached(season + ":" + SPORT.id + ":schedules", () => sb("schedules", {
   select: "team_id,gender,game_date,game_time,opponent,is_home,outcome,home_score,away_score",
   season: "eq." + season,
-  team_id: "in.(" + Object.keys(BY_TEAM).join(",") + ")",
-  order: "game_date.asc,game_time.asc",
+  team_id: "in.(" + teamIds().join(",") + ")",
+  order: "game_date.asc,game_time.asc,team_id.asc", // a fixed order, so a game both schools entered the same way always merges the same way
 }));
 const loadRoster = (teamId, season = CFG.season) => cached(season + ":roster:" + teamId, () => sb("rosters", {
   select: "name,grade,jersey,position", team_id: "eq." + teamId, season: "eq." + season, order: "name.asc",
@@ -86,15 +90,17 @@ function toGames(rows) {
   for (const r of rows) {
     const t = BY_TEAM[r.team_id];
     if (!t || !r.game_date) continue;
-    const [id, g] = t;
+    const [id, g, sp] = t;
+    if (sp !== SPORT.id) continue;
     const opp = BY_NAME[norm(r.opponent)] || outside(r.opponent || "TBA");
     const a = r.is_home ? opp : id, h = r.is_home ? id : opp;
     const both = !S[opp].out;
     const key = [r.game_date, g, ...(both ? [id, opp].sort() : [id, opp])].join("|");
-    const has = r.home_score != null && r.away_score != null && r.home_score !== r.away_score;
+    // A final needs both scores. Equal scores count only in sports that can end tied; elsewhere they are a typo, so wait.
+    const has = r.home_score != null && r.away_score != null && (r.home_score !== r.away_score || SPORT.ties);
     const word = r.outcome && !/^[WLT]$/i.test(r.outcome) ? String(r.outcome) : null; // e.g. Postponed, Cancelled
     const x = {
-      d: r.game_date, g, a, h,
+      d: r.game_date, g, sp, a, h,
       as: has ? r.away_score : null, hs: has ? r.home_score : null,
       time: word || fmtTime(r.game_time),
       off: !!word && /pp|post|canc|susp/i.test(word),
@@ -113,6 +119,9 @@ let G = [];
 let my = null;
 try { my = localStorage.getItem("crownMySchool"); } catch (_) {}
 const final = (x) => x.as !== null;
+const tied = (x) => final(x) && x.as === x.hs;
+// "W-L", or "W-L-T" in sports that can tie
+const rec = (w, l, t) => w + "-" + l + (SPORT.ties ? "-" + (t || 0) : "");
 const isMine = (x) => my && (x.a === my || x.h === my);
 const mineFirst = (arr) => arr.slice().sort((p, q) => (isMine(q) ? 1 : 0) - (isMine(p) ? 1 : 0));
 const tc = (id) => S[id].bg || "#8a7a5f";
@@ -125,18 +134,19 @@ const kindName = { div: "Division", conf: "EPC", non: "Non-conference" };
 const statusText = (x) => final(x) ? "Final" : x.off ? x.time : x.nr ? "Pending" : (x.d === TODAY ? "Tonight " + x.time : x.time);
 
 function table(g) {
-  const t = Object.fromEntries(SCH.map((s) => [s.id, { id: s.id, w: 0, l: 0, pf: 0, pa: 0, dw: 0, dl: 0, cw: 0, cl: 0 }]));
+  const t = Object.fromEntries(SCH.map((s) => [s.id, { id: s.id, w: 0, l: 0, t: 0, pf: 0, pa: 0, dw: 0, dl: 0, dt: 0, cw: 0, cl: 0, ct: 0 }]));
   G.filter((x) => x.g === g && final(x)).forEach((x) => {
-    const k = kind(x), aw = x.as > x.hs;
-    [[x.a, aw, x.as, x.hs], [x.h, !aw, x.hs, x.as]].forEach(([id, won, us, them]) => {
+    const k = kind(x);
+    [[x.a, x.as, x.hs], [x.h, x.hs, x.as]].forEach(([id, us, them]) => {
       const o = t[id]; if (!o) return;
-      won ? o.w++ : o.l++; o.pf += us; o.pa += them;
-      if (k === "div") won ? o.dw++ : o.dl++;
-      if (k !== "non") won ? o.cw++ : o.cl++;
+      const r = us > them ? "w" : us < them ? "l" : "t";
+      o[r]++; o.pf += us; o.pa += them;
+      if (k === "div") o["d" + r]++;
+      if (k !== "non") o["c" + r]++;
     });
   });
-  const P = (w, l) => (w + l ? w / (w + l) : 0); // no games yet ranks like .000
-  const r = Object.values(t).map((o) => ({ ...o, gp: o.w + o.l, pct: P(o.w, o.l), dp: P(o.dw, o.dl), cp: P(o.cw, o.cl), df: o.pf - o.pa }));
+  const P = (w, l, d) => (w + l + d ? (w + d / 2) / (w + l + d) : 0); // a tie counts as half a win; no games yet ranks like .000
+  const r = Object.values(t).map((o) => ({ ...o, gp: o.w + o.l + o.t, pct: P(o.w, o.l, o.t), dp: P(o.dw, o.dl, o.dt), cp: P(o.cw, o.cl, o.ct), df: o.pf - o.pa }));
   // EPC teams first, ranked the conference way: division, then conference, then overall. Notre Dame (not in the EPC) after.
   r.sort((a, b) => S[b.id].epc - S[a.id].epc || b.dp - a.dp || b.cp - a.cp || b.pct - a.pct || b.df - a.df || S[a.id].full.localeCompare(S[b.id].full));
   return r;
@@ -181,25 +191,25 @@ function renderBoard() {
   }
   if (bi >= BG.length) bi = 0;
   const x = BG[bi];
-  const fin = final(x), aw = fin && x.as > x.hs;
+  const fin = final(x), aw = fin && x.as > x.hs, hw = fin && x.hs > x.as;
   const mid = fin ? "Final" : x.off ? x.time : x.nr ? "Pending" : x.time;
   const sc = (v) => (fin ? String(v).padStart(2, "0") : "--");
   const label = (id) => (CFG.board.labels === "place" ? S[id].pl : S[id].sh);
-  const team = (id, v, win, side, home) => `<div class="team ${fin ? (win ? "w" : "l") : "n"}" style="--ac:${S[id].ac || "#cdbd9f"}">${tlogo(id)}<div class="tname">${esc(label(id))}</div><div class="tside">${home ? "Home" : "Away"}</div><div class="flaps" aria-label="${fin ? v + " points" : "No score yet"}">${tiles(side, sc(v), side === "a" ? 0 : 140)}</div></div>`;
+  const team = (id, v, win, side, home) => `<div class="team ${fin ? (win ? "w" : win === null ? "t" : "l") : "n"}" style="--ac:${S[id].ac || "#cdbd9f"}">${tlogo(id)}<div class="tname">${esc(label(id))}</div><div class="tside">${home ? "Home" : "Away"}</div><div class="flaps" aria-label="${fin ? v + " points" : "No score yet"}">${tiles(side, sc(v), side === "a" ? 0 : 140)}</div></div>`;
   const half = (id, cls, lose) => `<div class="bh ${cls}${lose ? " lose" : ""}" style="--tc:${S[id].bg || "#3a2c1c"}">${S[id].logo ? `<img src="${S[id].logo}" alt="">` : ""}</div>`;
-  board.innerHTML = `<div class="bfx" aria-hidden="true">${half(x.a, "a", fin && !aw)}${half(x.h, "h", fin && aw)}</div><div class="bmeta"><span>${gName(x.g)} varsity &middot; ${fmt(x.d, { weekday: "long", month: "long", day: "numeric" })}</span></div>
-  <div class="bgrid">${team(x.a, x.as, aw, "a")}<div class="mid"><b class="${fin ? "fin" : x.off ? "off" : ""}">${esc(mid)}</b><span>at</span></div>${team(x.h, x.hs, fin && !aw, "h", 1)}</div>
+  board.innerHTML = `<div class="bfx" aria-hidden="true">${half(x.a, "a", hw)}${half(x.h, "h", aw)}</div><div class="bmeta"><span>${gName(x.g)} varsity &middot; ${fmt(x.d, { weekday: "long", month: "long", day: "numeric" })}</span></div>
+  <div class="bgrid">${team(x.a, x.as, tied(x) ? null : aw, "a")}<div class="mid"><b class="${fin ? "fin" : x.off ? "off" : ""}">${esc(mid)}</b><span>at</span></div>${team(x.h, x.hs, tied(x) ? null : hw, "h", 1)}</div>
   <div class="bctl"><button class="ctl" data-nav="-1" aria-label="Previous game">&larr;</button><button class="ctl" data-play="1" style="min-width:78px">${playing ? "Pause" : "Play"}</button><span class="ctl" style="display:grid;place-items:center;cursor:default;min-width:96px">${bi + 1} of ${BG.length}</span><button class="ctl" data-nav="1" aria-label="Next game">&rarr;</button></div>`;
-  $("rail").innerHTML = BG.map((g, i) => { const f = final(g), w = f && g.as > g.hs; return `<button class="rg" data-gi="${i}" aria-pressed="${i === bi}"><i>${gName(g.g)} &middot; ${f ? "Final" : g.off ? esc(g.time) : g.nr ? "Pending" : fmt(g.d, { weekday: "short" }) + " " + g.time}</i><span class="rr${w ? " w" : ""}"><span>${esc(S[g.a].m)}</span><b>${f ? g.as : ""}</b></span><span class="rr${f && !w ? " w" : ""}"><span>${esc(S[g.h].m)}</span><b>${f ? g.hs : ""}</b></span></button>`; }).join("");
+  $("rail").innerHTML = BG.map((g, i) => { const f = final(g), w = f && g.as > g.hs, hw = f && g.hs > g.as; return `<button class="rg" data-gi="${i}" aria-pressed="${i === bi}"><i>${gName(g.g)} &middot; ${f ? "Final" : g.off ? esc(g.time) : g.nr ? "Pending" : fmt(g.d, { weekday: "short" }) + " " + g.time}</i><span class="rr${w ? " w" : ""}"><span>${esc(S[g.a].m)}</span><b>${f ? g.as : ""}</b></span><span class="rr${hw ? " w" : ""}"><span>${esc(S[g.h].m)}</span><b>${f ? g.hs : ""}</b></span></button>`; }).join("");
   const r = $("rail"), btn = r.children[bi];
   if (btn) r.scrollTo({ left: btn.offsetLeft - r.offsetLeft - 8, behavior: RM ? "auto" : "smooth" });
 }
-let homeG = "B";
+let homeG = GS[0];
 function homeTable() {
   let n = 0;
-  const row = (o) => { const e = S[o.id].epc; return `<tr class="${o.id === my ? "my" : ""}"><td class="t"><span class="tn"><span class="rk">${e ? ++n : ""}</span>${crest(o.id)}<a href="${S[o.id].url}">${esc(S[o.id].full)}</a></span></td><td>${e ? o.dw + "-" + o.dl : "&ndash;"}</td><td class="ov">${o.w}-${o.l}</td></tr>`; };
+  const row = (o) => { const e = S[o.id].epc; return `<tr class="${o.id === my ? "my" : ""}"><td class="t"><span class="tn"><span class="rk">${e ? ++n : ""}</span>${crest(o.id)}<a href="${S[o.id].url}">${esc(S[o.id].full)}</a></span></td><td>${e ? rec(o.dw, o.dl, o.dt) : "&ndash;"}</td><td class="ov">${rec(o.w, o.l, o.t)}</td></tr>`; };
   const rows = table(homeG);
-  $("segHome").innerHTML = seg("hg", homeG, [["B", "Boys"], ["G", "Girls"]]);
+  $("segHome").innerHTML = seg("hg", homeG, GS.map((g) => [g, gName(g)]));
   $("homeTable").innerHTML = `<table class="stand"><thead><tr><th>Team</th><th class="grp">Div</th><th class="grp">Overall</th></tr></thead><tbody>${rows.filter((o) => S[o.id].epc).map(row).join("")}<tr class="sep"><td colspan="3">Private school &middot; not in the EPC</td></tr>${rows.filter((o) => !S[o.id].epc).map(row).join("")}</tbody></table>`;
 }
 function homeView() {
@@ -214,7 +224,7 @@ setInterval(() => { if (PAGE === "home" && BG.length > 1 && playing && !hover &&
 let gFilter = "all", day = null;
 function card(x) {
   const f = final(x);
-  const row = (id, sc, other, home) => `<div class="gr${f ? (sc > other ? " w" : " l") : ""}">${crest(id)}<span class="who">${nameLink(id, "nm")}<i>${home ? "Home" : "Away"}</i></span><b>${f ? sc : ""}</b></div>`;
+  const row = (id, sc, other, home) => `<div class="gr${f ? (sc > other ? " w" : sc < other ? " l" : "") : ""}">${crest(id)}<span class="who">${nameLink(id, "nm")}<i>${home ? "Home" : "Away"}</i></span><b>${f ? sc : ""}</b></div>`;
   return `<article class="gs${isMine(x) ? " my" : ""}${x.off ? " off" : ""}" style="--ca:${tc(x.a)};--ch:${tc(x.h)}"><header><span>${gName(x.g)} &middot; ${kindName[kind(x)]}</span><b class="${f ? "fin" : ""}">${esc(statusText(x))}</b></header>${row(x.a, x.as, x.hs)}${row(x.h, x.hs, x.as, 1)}${x.nr ? '<p class="nr">Not yet reported to District XI</p>' : ""}</article>`;
 }
 function scoresView() {
@@ -225,7 +235,7 @@ function scoresView() {
     day = ds.includes(q) ? q : ds.includes(TODAY) ? TODAY : past.length ? past[past.length - 1] : ds[0];
   }
   $("dates").innerHTML = ds.map((d) => `<button class="date has" data-day="${d}" aria-pressed="${d === day}"><span>${d === TODAY ? "Today" : fmt(d, { weekday: "short" })}</span><b>${fmt(d, { day: "numeric" })}</b><span>${fmt(d, { month: "short" })}</span></button>`).join("");
-  $("segScores").innerHTML = seg("g", gFilter, [["all", "All"], ["B", "Boys"], ["G", "Girls"]]);
+  $("segScores").innerHTML = seg("g", gFilter, [["all", "All"], ...GS.map((g) => [g, gName(g)])]);
   chips("mineScores");
   const list = mineFirst(G.filter((x) => x.d === day && (gFilter === "all" || x.g === gFilter)));
   $("dayCards").innerHTML = list.length ? list.map(card).join("") : `<div class="empty">No games on ${day ? fmt(day, { weekday: "long", month: "long", day: "numeric" }) : "this date"}.</div>`;
@@ -237,33 +247,33 @@ function scoresView() {
 let schedG = "all", schedS = "all";
 function schedulesView() {
   if (schedS === "all") { const q = new URLSearchParams(location.search).get("school"); const s = SCH.find((s) => s.slug === q || s.id === q); if (s) { schedS = s.id; $("schedSchool").value = s.id; } }
-  $("segSched").innerHTML = seg("schg", schedG, [["all", "All"], ["B", "Boys"], ["G", "Girls"]]);
+  $("segSched").innerHTML = seg("schg", schedG, [["all", "All"], ...GS.map((g) => [g, gName(g)])]);
   const list = G.filter((x) => (schedG === "all" || x.g === schedG) && (schedS === "all" || x.a === schedS || x.h === schedS));
   const days = [...new Set(list.map((x) => x.d))];
   const anchor = days.find((d) => d >= TODAY);
-  $("schedList").innerHTML = days.map((d) => `<section class="sday${d === TODAY ? " today" : ""}"${d === anchor ? ' id="today"' : ""}><h3 class="sdate"><i>${fmt(d, { weekday: "short" })}</i><b>${fmt(d, { day: "numeric" })}</b><i>${fmt(d, { month: "short" })}</i></h3><ul class="slist">${list.filter((x) => x.d === d).map((x) => { const f = final(x), aw = f && x.as > x.hs; return `<li><span class="gk2"><span>${gName(x.g)}</span><span>${kindName[kind(x)]}</span></span><span class="tm${f && !aw ? " l" : ""}">${crest(x.a)}<b>${nameLink(x.a)}</b>${f ? `<em>${x.as}</em>` : ""}</span><span class="at">at</span><span class="tm${f && aw ? " l" : ""}">${crest(x.h)}<b>${nameLink(x.h)}</b>${f ? `<em>${x.hs}</em>` : ""}</span><span class="sst">${esc(f ? "Final" : x.nr ? "Pending" : x.time)}</span></li>`; }).join("")}</ul></section>`).join("") || '<div class="empty">No games match.</div>';
+  $("schedList").innerHTML = days.map((d) => `<section class="sday${d === TODAY ? " today" : ""}"${d === anchor ? ' id="today"' : ""}><h3 class="sdate"><i>${fmt(d, { weekday: "short" })}</i><b>${fmt(d, { day: "numeric" })}</b><i>${fmt(d, { month: "short" })}</i></h3><ul class="slist">${list.filter((x) => x.d === d).map((x) => { const f = final(x); return `<li><span class="gk2"><span>${gName(x.g)}</span><span>${kindName[kind(x)]}</span></span><span class="tm${f && x.as < x.hs ? " l" : ""}">${crest(x.a)}<b>${nameLink(x.a)}</b>${f ? `<em>${x.as}</em>` : ""}</span><span class="at">at</span><span class="tm${f && x.hs < x.as ? " l" : ""}">${crest(x.h)}<b>${nameLink(x.h)}</b>${f ? `<em>${x.hs}</em>` : ""}</span><span class="sst">${esc(f ? "Final" : x.nr ? "Pending" : x.time)}</span></li>`; }).join("")}</ul></section>`).join("") || '<div class="empty">No games match.</div>';
   $("jumpToday").hidden = !anchor || anchor === days[0];
 }
 
 /* ---------- standings ---------- */
 function fullTable(g) {
   const rows = table(g); let n = 0;
-  const row = (o) => { const e = S[o.id].epc, d = (v) => (e ? v : "&ndash;"); return `<tr class="${o.id === my ? "my" : ""}"><td class="t"><span class="tn"><span class="rk">${e ? ++n : ""}</span>${crest(o.id)}<span><a href="${S[o.id].url}">${esc(S[o.id].full)}</a><i class="cls">District XI ${S[o.id].cls[g]}</i></span></span></td><td class="g1">${d(o.dw + "-" + o.dl)}</td><td class="g1">${d(o.cw + "-" + o.cl)}</td><td class="g1 ov">${o.w}-${o.l}</td><td class="opt g1">${sgn(o.df)}</td></tr>`; };
-  return `<h3>${gName(g)} varsity</h3><table class="stand"><thead><tr><th>Team</th><th class="grp g1">Div</th><th class="grp g1">Conf</th><th class="grp g1">Overall</th><th class="opt g1">Diff</th></tr></thead><tbody>${rows.filter((o) => S[o.id].epc).map(row).join("")}<tr class="sep"><td colspan="5">Private school &middot; not in the EPC</td></tr>${rows.filter((o) => !S[o.id].epc).map(row).join("")}</tbody></table>`;
+  const row = (o) => { const e = S[o.id].epc, d = (v) => (e ? v : "&ndash;"); return `<tr class="${o.id === my ? "my" : ""}"><td class="t"><span class="tn"><span class="rk">${e ? ++n : ""}</span>${crest(o.id)}<span><a href="${S[o.id].url}">${esc(S[o.id].full)}</a><i class="cls">District XI ${S[o.id].cls[SPORT.id][g]}</i></span></span></td><td class="g1">${d(rec(o.dw, o.dl, o.dt))}</td><td class="g1">${d(rec(o.cw, o.cl, o.ct))}</td><td class="g1 ov">${rec(o.w, o.l, o.t)}</td><td class="opt g1">${sgn(o.df)}</td></tr>`; };
+  return `<h3>${SPORT.label && SPORT.label[g] ? gName(g) : gName(g) + " varsity"}</h3><table class="stand"><thead><tr><th>Team</th><th class="grp g1">Div</th><th class="grp g1">Conf</th><th class="grp g1">Overall</th><th class="opt g1">Diff</th></tr></thead><tbody>${rows.filter((o) => S[o.id].epc).map(row).join("")}<tr class="sep"><td colspan="5">Private school &middot; not in the EPC</td></tr>${rows.filter((o) => !S[o.id].epc).map(row).join("")}</tbody></table>`;
 }
-function standingsView() { $("tables").innerHTML = ["B", "G"].map((g) => `<div class="tw">${fullTable(g)}</div>`).join(""); }
+function standingsView() { $("tables").innerHTML = GS.map((g) => `<div class="tw">${fullTable(g)}</div>`).join(""); }
 
 /* ---------- schools list ---------- */
 function schoolsView() {
-  const T = { B: table("B"), G: table("G") };
-  document.querySelectorAll("[data-rec]").forEach((el) => { const [id, g] = el.dataset.rec.split("-"); const o = T[g].find((r) => r.id === id); if (o) el.textContent = o.w + "-" + o.l; });
+  const T = Object.fromEntries(GS.map((g) => [g, table(g)]));
+  document.querySelectorAll("[data-rec]").forEach((el) => { const [id, g] = el.dataset.rec.split("-"); const o = T[g].find((r) => r.id === id); if (o) el.textContent = rec(o.w, o.l, o.t); });
 }
 
 /* ---------- one school ---------- */
 // Team and season live in the address (?team=girls&season=2024-2025) so a shared link opens the same view
 const FIRST_SEASON = 2019; // the database goes back to 2019-20
 const Q = new URLSearchParams(location.search);
-let schoolG = Q.get("team") === "girls" ? "G" : "B";
+let schoolG = Q.get("team") === "girls" && GS.includes("G") ? "G" : GS[0];
 const SEASONS = (() => { const last = Number(CFG.season.slice(0, 4)), out = []; for (let y = last; y >= FIRST_SEASON; y--) out.push(y + "-" + (y + 1)); return out; })();
 let season = PAGE === "school" && SEASONS.includes(Q.get("season")) ? Q.get("season") : CFG.season;
 const seasonLabel = (se) => se.slice(0, 5) + se.slice(7);
@@ -293,26 +303,26 @@ function schoolView() {
   const ord = (n) => n + (["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th");
   const stat = (l, v, sm) => `<div class="hs"><span>${l}</span><b>${v}</b>${sm ? `<small>${sm}</small>` : ""}</div>`;
   document.querySelectorAll("[data-sg]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.sg === schoolG));
-  $("shCls").textContent = s.cls[schoolG];
-  $("shStats").innerHTML = (s.epc ? stat("Division", me.dw + "-" + me.dl, me.dw + me.dl ? ord(rk) + " in Monroe" : "") + stat("Conference", me.cw + "-" + me.cl) : "") + stat("Overall", me.w + "-" + me.l, me.gp ? sgn(me.df) + " diff" : "");
+  $("shCls").textContent = s.cls[SPORT.id][schoolG];
+  $("shStats").innerHTML = (s.epc ? stat("Division", rec(me.dw, me.dl, me.dt), me.dw + me.dl + me.dt ? ord(rk) + " in Monroe" : "") + stat("Conference", rec(me.cw, me.cl, me.ct)) : "") + stat("Overall", rec(me.w, me.l, me.t), me.gp ? sgn(me.df) + " diff" : "");
   const btn = $("myBtn"); btn.setAttribute("aria-pressed", my === id); btn.innerHTML = my === id ? "&#9733; My school" : "&#9734; Make this my school";
   const gs = G.filter((x) => x.g === schoolG && (x.a === id || x.h === id));
   $("seasonH").textContent = (isPast() ? seasonLabel(season) + " " + gName(schoolG).toLowerCase() : gName(schoolG)) + " season";
   $("rosterH") && ($("rosterH").textContent = isPast() ? seasonLabel(season) + " roster" : "Roster");
-  $("seasonRec").textContent = me.w + "-" + me.l + " overall";
-  $("form").innerHTML = gs.map((x) => { const home = x.h === id, us = home ? x.hs : x.as, them = home ? x.as : x.hs; const c = final(x) ? (us > them ? "w" : "l") : x.off ? "x" : "u"; return `<span class="fg ${c}">${c === "w" ? "W" : c === "l" ? "L" : c === "x" ? "&times;" : ""}</span>`; }).join("");
+  $("seasonRec").textContent = rec(me.w, me.l, me.t) + " overall";
+  $("form").innerHTML = gs.map((x) => { const home = x.h === id, us = home ? x.hs : x.as, them = home ? x.as : x.hs; const c = final(x) ? (us > them ? "w" : us < them ? "l" : "t") : x.off ? "x" : "u"; return `<span class="fg ${c}">${{ w: "W", l: "L", t: "T", x: "&times;" }[c] || ""}</span>`; }).join("");
   $("ledger").innerHTML = gs.map((x) => {
-    const home = x.h === id, opp = home ? x.a : x.h, us = home ? x.hs : x.as, them = home ? x.as : x.hs, f = final(x), won = f && us > them;
-    return `<li class="${f ? (won ? "w" : "l") : x.off ? "x" : "u"}"><span class="dt"><i>${fmt(x.d, { month: "short" })}</i><b>${fmt(x.d, { day: "numeric" })}</b></span>${crest(opp)}<span class="op"><b>${home ? "vs" : "at"} ${nameLink(opp)}</b><i>${kindName[kind(x)]} &middot; ${fmt(x.d, { weekday: "long" })}</i></span><span class="rs">${f ? `<em>${won ? "W" : "L"}</em><b>${us}-${them}</b>` : `<b class="t">${esc(x.nr ? (isPast() ? "No result" : "Pending") : x.time)}</b>`}</span></li>`;
+    const home = x.h === id, opp = home ? x.a : x.h, us = home ? x.hs : x.as, them = home ? x.as : x.hs, f = final(x), r = f ? (us > them ? "w" : us < them ? "l" : "t") : "";
+    return `<li class="${f ? r : x.off ? "x" : "u"}"><span class="dt"><i>${fmt(x.d, { month: "short" })}</i><b>${fmt(x.d, { day: "numeric" })}</b></span>${crest(opp)}<span class="op"><b>${home ? "vs" : "at"} ${nameLink(opp)}</b><i>${kindName[kind(x)]} &middot; ${fmt(x.d, { weekday: "long" })}</i></span><span class="rs">${f ? `<em>${r.toUpperCase()}</em><b>${us}-${them}</b>` : `<b class="t">${esc(x.nr ? (isPast() ? "No result" : "Pending") : x.time)}</b>`}</span></li>`;
   }).join("") || '<li class="loading">No games scheduled yet.</li>';
-  if ($("roster")) showRoster(s.teams[schoolG], season);
+  if ($("roster")) showRoster(s.teams[SPORT.id][schoolG], season);
 }
 const rosterCache = {};
 async function showRoster(teamId, se) {
   const el = $("roster"), k = se + teamId;
   try {
     const rows = rosterCache[k] || (rosterCache[k] = await loadRoster(teamId, se));
-    if (se !== season || teamId !== S[document.body.dataset.school].teams[schoolG]) return; // the visitor already switched
+    if (se !== season || teamId !== S[document.body.dataset.school].teams[SPORT.id][schoolG]) return; // the visitor already switched
     const num = (r) => (r.jersey == null || r.jersey === "" ? 999 : Number(r.jersey));
     const list = rows.slice().sort((a, b) => num(a) - num(b) || a.name.localeCompare(b.name));
     $("rosterCount").textContent = list.length ? list.length + " players" : "";

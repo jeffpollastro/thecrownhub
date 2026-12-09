@@ -3,7 +3,8 @@ layout: base.njk
 title: Schedules
 pageId: schedules
 section: schedules
-description: The full varsity basketball schedule for every Monroe County high school.
+eleventyComputed:
+  description: "The full varsity {{ sport.name | lower }} schedule for every Monroe County high school."
 ---
 <div class="ph"><div class="in"><h1>Schedules</h1><p>Every game this season, in date order. Pick a school to see just its games.</p></div></div>
 <div class="band"><div class="in">

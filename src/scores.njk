@@ -3,9 +3,10 @@ layout: base.njk
 title: Scores
 pageId: scores
 section: scores
-description: Final scores and tonight's games for every Monroe County varsity basketball team, from District XI.
+eleventyComputed:
+  description: "Final scores and tonight's games for every Monroe County varsity {{ sport.name | lower }} team, from District XI."
 ---
-<div class="ph"><div class="in"><h1>Scores</h1><p>Every varsity basketball game for the seven Monroe County high schools. Final scores come from District XI.</p></div></div>
+<div class="ph"><div class="in"><h1>Scores</h1><p>Every varsity {{ sport.name | lower }} game for the seven Monroe County high schools. Final scores come from District XI.</p></div></div>
 <div class="band"><div class="in">
   <div class="dates" id="dates" role="group" aria-label="Choose a date"></div>
   <div class="tools"><div class="seg" id="segScores"></div><div class="mine" id="mineScores"></div></div>

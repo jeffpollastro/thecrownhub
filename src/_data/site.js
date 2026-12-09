@@ -1,8 +1,11 @@
 // Site-wide settings. Change the season here each fall.
+// The sport shown across the site is the first live one in sports.js (basketball today).
+const sport = require("./sports.js").find((s) => s.live);
+
 module.exports = {
   title: "The Crown Hub",
   tagline: "Pocono Scoreboard",
-  description: "Scores, schedules, standings, rosters and news for every Monroe County high school varsity basketball team.",
+  description: `Scores, schedules, standings, rosters and news for every Monroe County high school varsity ${sport.name.toLowerCase()} team.`,
   url: "https://thecrownhub.org",
 
   // false until launch day: tells search engines not to index the preview. Flip to true when thecrownhub.org points here.

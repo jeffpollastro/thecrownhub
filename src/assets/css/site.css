@@ -417,7 +417,7 @@ table.stand tr.sep td{font-family:var(--head);font-size:12px;letter-spacing:.1em
 .sec-h span{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
 .form{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
 .fg{width:30px;height:30px;display:grid;place-items:center;font-family:var(--cond);font-weight:800;font-size:16px;border-radius:2px}
-.fg.w{background:var(--sc);color:#fff}.fg.l{border:2px solid var(--sc);color:var(--sc)}.fg.u{border:2px dashed var(--line)}.fg.x{border:2px solid var(--line);color:var(--soft)}
+.fg.w{background:var(--sc);color:#fff}.fg.l{border:2px solid var(--sc);color:var(--sc)}.fg.u{border:2px dashed var(--line)}.fg.t{border:2px solid var(--sc);color:var(--sc);background:repeating-linear-gradient(135deg,transparent 0 4px,rgba(0,0,0,.06) 4px 8px)}.fg.x{border:2px solid var(--line);color:var(--soft)}
 .ledger{list-style:none;margin:0;padding:0}
 .ledger li{display:grid;grid-template-columns:52px auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--faint)}
 .ledger .dt{display:grid;justify-items:center;line-height:1;font-family:var(--head);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
@@ -429,7 +429,7 @@ table.stand tr.sep td{font-family:var(--head);font-size:12px;letter-spacing:.1em
 .ledger .op i{font-style:normal;font-size:12px;font-weight:600;color:var(--soft);letter-spacing:.04em}
 .ledger .rs{display:flex;align-items:center;gap:10px}
 .ledger .rs em{font-style:normal;width:28px;height:28px;display:grid;place-items:center;font-family:var(--cond);font-weight:800;font-size:16px;border-radius:2px;background:var(--sc);color:#fff}
-.ledger li.l .rs em{background:none;border:2px solid var(--sc);color:var(--sc)}
+.ledger li.l .rs em,.ledger li.t .rs em{background:none;border:2px solid var(--sc);color:var(--sc)}
 .ledger .rs b{font-family:var(--cond);font-weight:800;font-size:26px;font-variant-numeric:tabular-nums}
 .ledger li.l .rs b{color:var(--soft)}
 .ledger .rs b.t{font-size:18px;letter-spacing:.04em}

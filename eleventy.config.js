@@ -1,5 +1,6 @@
 const { HtmlBasePlugin } = require("@11ty/eleventy");
 const { eleventyImageTransformPlugin } = require("@11ty/eleventy-img");
+const sports = require("./src/_data/sports.js");
 
 // PATH_PREFIX is "/" once thecrownhub.org points here. While the site is only on
 // <user>.github.io/<repo>/, the deploy workflow sets it to "/<repo>/".
@@ -31,6 +32,9 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addGlobalData("base", PREFIX);
   eleventyConfig.addGlobalData("isBuild", isBuild);
+  // The sport every page shows: the first live one in sports.js. Each sport will get its own pages
+  // (/schools/<slug>/<sport>/) once a second sport goes live; until then this one fills the site.
+  eleventyConfig.addGlobalData("sport", () => sports.find((s) => s.live));
 
   // Published stories only, newest first. Drafts show when previewing locally (npm start), never on the live site.
   eleventyConfig.addCollection("news", (api) =>
@@ -51,7 +55,15 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("head", (arr, n) => (arr || []).slice(0, n));
   eleventyConfig.addFilter("bySchool", (posts, id) => (posts || []).filter((p) => (p.data.school_tags || []).includes(id)));
   eleventyConfig.addFilter("schoolById", (schools, id) => schools.find((s) => s.id === id));
-  eleventyConfig.addFilter("classLine", (s) => s.cls.B === s.cls.G ? `District XI ${s.cls.B}` : `District XI · Boys ${s.cls.B} · Girls ${s.cls.G}`);
+  // District XI class for one sport, e.g. "District XI 6A" or "District XI · Boys 6A · Girls 5A"
+  eleventyConfig.addFilter("classLine", (s, sp) => {
+    const c = s.cls[sp] || {}, n = sports.find((x) => x.id === sp), lab = (g) => (n.label && n.label[g]) || (g === "B" ? "Boys" : "Girls");
+    const gs = Object.keys(c);
+    if (!gs.length) return "District XI";
+    return gs.length === 1 || new Set(Object.values(c)).size === 1 ? `District XI ${c[gs[0]]}` : `District XI · ${gs.map((g) => lab(g) + " " + c[g]).join(" · ")}`;
+  });
+  // "6A", or "6A/5A" when the boys and girls teams are in different classes
+  eleventyConfig.addFilter("classShort", (c) => [...new Set(Object.values(c || {}))].join("/"));
   eleventyConfig.addFilter("absUrl", (path, siteUrl) => new URL(path, siteUrl).href);
 
   return {

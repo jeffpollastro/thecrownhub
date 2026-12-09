@@ -6,10 +6,12 @@ pagination:
   data: schools
   size: 1
   alias: school
+# Each school's home stays at /schools/<slug>/ for good: shared links, the school kit and QR codes point here.
+# When a second sport goes live, team pages go under it as /schools/<slug>/<sport>/ (see the README).
 permalink: "/schools/{{ school.slug }}/"
 eleventyComputed:
-  title: "{{ school.name }} Basketball"
-  description: "{{ school.name }} varsity basketball: schedule, results, roster and news, boys and girls."
+  title: "{{ school.name }} {{ sport.name }}"
+  description: "{{ school.name }} varsity {{ sport.name | lower }}: schedule, results, roster and news, boys and girls."
 ---
 {%- set s = school %}
 <div class="shero" style="--bg:{{ s.bg }};--ac:{{ s.ac }}">
@@ -18,11 +20,11 @@ eleventyComputed:
     <a class="back" href="/schools/">&larr; All schools</a>
     <div class="sh-grid">
       <div class="sh-txt">
-        <p class="kick">{% if s.priv %}Private school &middot; {% endif %}{% if s.epc %}EPC Monroe division &middot; {% endif %}District XI <span id="shCls">{{ s.cls.B }}</span></p>
+        <p class="kick">{% if s.priv %}Private school &middot; {% endif %}{% if s.epc %}EPC Monroe division &middot; {% endif %}District XI <span id="shCls">{{ s.cls[sport.id].B }}</span></p>
         <h1><span>{{ s.full }}</span><em>{{ s.mascot }}</em></h1>
         <div class="sh-ctl">
           <div class="sh-tabs" role="group" aria-label="Team">
-            <button data-sg="B" aria-pressed="true">Boys varsity</button><button data-sg="G" aria-pressed="false">Girls varsity</button>
+            {%- for g, n in sport.dxi %}<button data-sg="{{ g }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ sport.label[g] if sport.label and sport.label[g] else ('Boys' if g == 'B' else 'Girls') + ' varsity' }}</button>{% endfor %}
           </div>
           <label class="sh-season"><span class="vh">Season</span><select id="shSeason"></select></label>
         </div>
@@ -35,7 +37,7 @@ eleventyComputed:
 </div>
 <div class="sbody" style="--sc:{{ s.bg }}"><div class="in"><div class="scols">
   <section>
-    <div class="sec-h"><h2 id="seasonH">Boys season</h2><span id="seasonRec"></span></div>
+    <div class="sec-h"><h2 id="seasonH">Season</h2><span id="seasonRec"></span></div>
     <div class="form" id="form" aria-label="Results so far"></div>
     <ol class="ledger" id="ledger"><li class="loading">Loading the schedule&hellip;</li></ol>
     <p class="note">Results come from District XI and are shown the same way for every school.</p>

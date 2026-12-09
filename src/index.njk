@@ -32,7 +32,7 @@ pageId: home
   <div class="head"><div><h2 class="h2">Find your school</h2><p class="sub">Schedule, results and roster for every team, all on the same page layout.</p></div></div>
   <div class="crests">
     {%- for s in schools %}
-    <a class="ct{% if s.priv %} priv{% endif %}" href="/schools/{{ s.slug }}/"><img class="die" src="/assets/logos/{{ s.id }}.svg" alt="" eleventy:ignore><b>{{ s.full }}</b><i>{% if s.priv %}Private &middot; {% endif %}District XI {{ s.cls.B if s.cls.B == s.cls.G else s.cls.B + '/' + s.cls.G }}</i></a>
+    <a class="ct{% if s.priv %} priv{% endif %}" href="/schools/{{ s.slug }}/"><img class="die" src="/assets/logos/{{ s.id }}.svg" alt="" eleventy:ignore><b>{{ s.full }}</b><i>{% if s.priv %}Private &middot; {% endif %}District XI {{ s.cls[sport.id] | classShort }}</i></a>
     {%- endfor %}
   </div>
 </div></div>
