@@ -1,0 +1,82 @@
+# Pages CMS (app.pagescms.org): the editor volunteers use to write News stories.
+# How-to for writers: docs/HOWTO_Write_News_Posts.md
+media:
+  input: src/assets/uploads/news
+  output: /assets/uploads/news
+  categories: [image]
+
+content:
+  - name: news
+    label: News
+    type: collection
+    path: src/news
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, draft, kind]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: draft
+        label: Draft (only visible to editors until you turn this off)
+        type: boolean
+        default: true
+      - name: kind
+        label: Kind of story
+        type: select
+        default: Recap
+        options:
+          values: [Recap, Preview, Feature, Next level]
+      - name: school_tags
+        label: Schools in this story
+        description: The story also appears on each tagged school's page.
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: esn, label: East Stroudsburg North }
+            - { value: ess, label: East Stroudsburg South }
+            - { value: pv, label: Pleasant Valley }
+            - { value: pme, label: Pocono Mountain East }
+            - { value: pmw, label: Pocono Mountain West }
+            - { value: str, label: Stroudsburg }
+            - { value: nd, label: Notre Dame (East Stroudsburg) }
+      - name: gender
+        label: Team
+        type: select
+        options:
+          values: [Boys, Girls, Both]
+      - name: cover
+        label: Cover photo (wide photos look best)
+        type: image
+      - name: cover_alt
+        label: Cover photo description (one line, for blind readers)
+        type: string
+      - name: cover_credit
+        label: Photo credit
+        type: string
+      - name: summary
+        label: Summary (one or two sentences for the home page and social media)
+        type: text
+      - name: youtube
+        label: YouTube link (optional)
+        type: string
+      - name: author
+        label: Written by
+        type: string
+        default: The Crown Hub
+      - name: body
+        label: Story
+        type: rich-text
+        options:
+          format: markdown

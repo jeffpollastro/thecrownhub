@@ -1,0 +1,4 @@
+<a class="nrow" href="{{ post.url }}">
+  {%- if post.data.cover %}<div class="cov"><img src="{{ post.data.cover }}" alt="" sizes="132px"></div>{% else %}<div class="cov art"><span>{{ post.data.kind or "News" }}</span></div>{% endif -%}
+  <div class="b">{% include "story-tags.njk" %}<h3>{{ post.data.title }}</h3><time datetime="{{ post.date | isoDate }}">{{ post.date | shortDate }}</time></div>
+</a>

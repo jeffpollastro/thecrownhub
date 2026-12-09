@@ -1,0 +1,11 @@
+node_modules/
+_site/
+test-results/
+playwright-report/
+.cache/
+.DS_Store
+
+# Design reference and old files: kept locally, not part of the public site
+/mockup.html
+/assets/
+/_legacy_college/

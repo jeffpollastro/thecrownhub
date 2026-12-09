@@ -1,0 +1,21 @@
+---
+layout: base.njk
+title: News
+pageId: news
+section: news
+permalink: /news/
+description: Recaps, previews and features from every Monroe County high school basketball team.
+---
+<div class="ph"><div class="in"><h1>News</h1><p>Recaps, previews and features from every school on the mountain.</p></div></div>
+<div class="band"><div class="in">
+  <div class="filters"><div class="seg" id="newsFilter">{% for f in ["All","Recap","Preview","Feature","Next level"] %}<button data-nf="{{ f }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ f }}</button>{% endfor %}</div></div>
+  <div class="stories">
+    {%- for post in collections.news %}
+    <a class="sc{% if loop.first %} feat{% endif %}" href="{{ post.url }}" data-kind="{{ post.data.kind }}">
+      {%- if post.data.cover %}<div class="cov"><img src="{{ post.data.cover }}" alt="" {% if loop.first %}loading="eager" sizes="100vw"{% else %}sizes="(max-width: 560px) 100vw, 380px"{% endif %}></div>{% else %}<div class="cov art"><span>{{ post.data.kind or "News" }}</span></div>{% endif -%}
+      <div class="b">{% include "story-tags.njk" %}<h3>{{ post.data.title }}</h3>{% if post.data.summary %}<p>{{ post.data.summary }}</p>{% endif %}<time datetime="{{ post.date | isoDate }}">{{ post.date | longDate }}</time></div>
+    </a>
+    {%- else %}<p class="note">Stories are on the way.</p>{% endfor %}
+  </div>
+  <p class="empty" id="newsEmpty" hidden>No stories of this kind yet.</p>
+</div></div>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- set pageTitle = (title + " | " if title else "") + site.title + " · " + site.tagline %}
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ summary or description or site.description }}">
+{% if not site.launched %}<meta name="robots" content="noindex">{% endif %}
+<link rel="canonical" href="{{ page.url | absUrl(site.url) }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ title or (site.title + ' · ' + site.tagline) }}">
+<meta property="og:description" content="{{ summary or description or site.description }}">
+<meta property="og:type" content="{{ 'article' if layout == 'post.njk' else 'website' }}">
+<meta property="og:url" content="{{ page.url | absUrl(site.url) }}">
+<meta property="og:image" content="{{ (cover or '/assets/img/banner.jpg') | absUrl(site.url) }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b1f10">
+<link rel="icon" href="/assets/img/crown-hub-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Saira+Condensed:wght@600;700;800;900&family=Sofia+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body data-page="{{ pageId or '' }}"{% if school %} data-school="{{ school.id }}"{% endif %}>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="in">
+    <a class="logo" href="/"><img src="/assets/img/crown-hub-logo.png" alt="The Crown Hub home" width="124" height="40" eleventy:ignore></a>
+    <nav class="nav" aria-label="Main">
+      {%- for item in [["scores","Scores"],["schedules","Schedules"],["standings","Standings"],["schools","Schools"],["news","News"]] %}
+      <a href="/{{ item[0] }}/"{% if section == item[0] %} aria-current="page"{% endif %}>{{ item[1] }}</a>
+      {%- endfor %}
+    </nav>
+    <a class="donate" href="{{ site.donateUrl }}">Donate</a>
+  </div>
+</header>
+
+<main id="main">
+{{ content | safe }}
+</main>
+
+<footer class="foot"><div class="in">
+  <div class="grid">
+    <div><b>The Crown Hub</b>A free community service of Crown Roots Foundation, a 501(c)(3) nonprofit in the Pocono Mountains.<a href="{{ site.crownRootsUrl }}" style="margin-top:6px">crownroots.org &rarr;</a></div>
+    <div><b>Scoreboard</b><a href="/scores/">Scores</a><a href="/schedules/">Schedules</a><a href="/standings/">Standings</a><a href="/schools/">Schools</a><a href="/news/">News</a></div>
+    <div><b>The Hub</b><a href="/about/">About</a><a href="/sponsor/">Sponsor the Hub</a><a href="{{ site.donateUrl }}">Donate</a></div>
+  </div>
+  <div class="spons"><span>{{ site.seasonLabel }} sponsors</span>
+    {%- for s in site.sponsors %}<a class="slot sp" href="{{ s.url }}">{% if s.logo %}<img src="{{ s.logo }}" alt="{{ s.name }}" eleventy:ignore>{% else %}{{ s.name }}{% endif %}</a>{% endfor %}
+    {%- if site.sponsors.length < 3 %}<a class="slot" href="/sponsor/">Become a sponsor</a>{% endif %}
+  </div>
+</div></footer>
+
+<script id="ch-config" type="application/json">{{ {
+  base: base, season: site.season, seasonLabel: site.seasonLabel, supabase: site.supabase, board: site.board,
+  showRosters: site.showRosters, epcOutside: site.epcOutside, nonConferenceGames: site.nonConferenceGames, schools: schools
+} | dump | safe }}</script>
+<script src="/assets/js/athletics.js" defer></script>
+</body>
+</html>

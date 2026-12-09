@@ -1,0 +1,38 @@
+---
+layout: base.njk
+pageId: home
+---
+<div class="hero"><div class="in">
+  <div class="ttl">
+    <h1><small>The Crown Hub</small>Pocono Scoreboard</h1>
+  </div>
+  <div class="board{% if site.board.style == 'team' %} ts{% endif %}" id="board" role="region" aria-label="Scoreboard" aria-live="polite" tabindex="0">
+    <p class="loading">Loading the latest games&hellip;</p>
+  </div>
+  <div class="rail" id="rail" aria-label="Choose a game"></div>
+  <div class="mine" id="mineHome"></div>
+  <a class="more" href="/scores/" style="justify-self:start">All scores &rarr;</a>
+</div></div>
+
+<div class="band"><div class="in split">
+  <div>
+    <div class="head"><h2 class="h2">Standings</h2><div class="seg" id="segHome"></div></div>
+    <div class="tw" id="homeTable"><p class="loading">Loading standings&hellip;</p></div>
+    <p class="src"><a class="more" href="/standings/">Full standings &rarr;</a></p>
+  </div>
+  <div>
+    <div class="head"><h2 class="h2">Latest news</h2><a class="more" href="/news/">All news &rarr;</a></div>
+    <div class="nlist">
+      {%- for post in collections.news | head(3) %}{% include "news-row.njk" %}{% else %}<p class="note">Stories are on the way.</p>{% endfor %}
+    </div>
+  </div>
+</div></div>
+
+<div class="band findv"><div class="in">
+  <div class="head"><div><h2 class="h2">Find your school</h2><p class="sub">Schedule, results and roster for every team, all on the same page layout.</p></div></div>
+  <div class="crests">
+    {%- for s in schools %}
+    <a class="ct{% if s.priv %} priv{% endif %}" href="/schools/{{ s.slug }}/"><img class="die" src="/assets/logos/{{ s.id }}.svg" alt="" eleventy:ignore><b>{{ s.full }}</b><i>{% if s.priv %}Private &middot; {% endif %}District XI {{ s.cls.B if s.cls.B == s.cls.G else s.cls.B + '/' + s.cls.G }}</i></a>
+    {%- endfor %}
+  </div>
+</div></div>

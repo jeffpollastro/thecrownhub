@@ -1,0 +1,19 @@
+---
+layout: base.njk
+title: Sponsor the Hub
+pageId: sponsor
+description: Local businesses keep every game on the mountain free to follow.
+---
+<div class="ph"><div class="in"><h1>Sponsor the Hub</h1><p>Help keep every game on the mountain free to follow.</p></div></div>
+<div class="band"><div class="in prose">
+  <p>The Crown Hub is free for every family and every school. Local sponsors cover the cost of running it and of the time it takes to cover every game.</p>
+  <h2>What sponsors get</h2>
+  <ul><li>Your business name and logo in the footer of every page</li><li>A listing on this page with a link to your website</li><li>A thank-you in the season wrap-up story</li></ul>
+  <p>Sponsors are recognized, not advertised: no sales offers or ads appear on the Hub. Crown Roots Foundation is a 501(c)(3), so sponsorships are tax-deductible as allowed by law.</p>
+  {%- if site.sponsors.length %}
+  <h2>{{ site.seasonLabel }} sponsors</h2>
+  <ul>{% for s in site.sponsors %}<li><a href="{{ s.url }}">{{ s.name }}</a></li>{% endfor %}</ul>
+  {%- endif %}
+  <a class="btn" href="{{ site.contactUrl }}">Talk to us about sponsoring</a>
+  <p class="note">Rather give directly? <a href="{{ site.donateUrl }}">Donate to Crown Roots</a>.</p>
+</div></div>

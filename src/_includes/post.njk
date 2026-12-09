@@ -1,0 +1,17 @@
+---
+layout: base.njk
+---
+<article class="band"><div class="art">
+  <a class="more" href="/news/">&larr; All news</a>
+  {%- if draft %}<p class="draftnote">Draft: only you can see this preview. Turn Draft off in the editor to publish.</p>{% endif %}
+  <div class="tags" style="margin-top:18px">{% if kind %}<span class="tag">{{ kind }}</span>{% endif %}{% for id in school_tags or [] %}{% set sc = schools | schoolById(id) %}{% if sc %}<a class="tag" href="/schools/{{ sc.slug }}/">{{ sc.sh }}</a>{% endif %}{% endfor %}</div>
+  <h1>{{ title }}</h1>
+  <p class="by">By {{ author }} &middot; <time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time> &middot; {{ content | readMinutes }} min read</p>
+  {%- if cover %}<figure class="cov hero-cov"><img src="{{ cover }}" alt="{{ cover_alt }}" loading="eager" sizes="(max-width: 760px) 100vw, 720px">{% if cover_credit %}<figcaption>{{ cover_credit }}</figcaption>{% endif %}</figure>{% endif %}
+  <div class="body">{{ content | safe }}</div>
+  {%- set yt = youtube | youtubeId %}
+  {%- if yt %}<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/{{ yt }}" title="Video: {{ title }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>{% endif %}
+  <div class="endnote">
+    <button class="share" data-share="1">Share this story</button><span class="toast" role="status" id="toast"></span>
+  </div>
+</div></article>

@@ -1,0 +1,1 @@
+<div class="tags">{% if post.data.kind %}<span class="tag {{ post.data.kind | replace(' ', '-') }}">{{ post.data.kind }}</span>{% endif %}{% for id in post.data.school_tags or [] %}{% set tg = schools | schoolById(id) %}{% if tg %}<span class="tag">{{ tg.sh }}</span>{% endif %}{% endfor %}</div>

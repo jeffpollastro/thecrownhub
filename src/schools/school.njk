@@ -1,0 +1,51 @@
+---
+layout: base.njk
+pageId: school
+section: schools
+pagination:
+  data: schools
+  size: 1
+  alias: school
+permalink: "/schools/{{ school.slug }}/"
+eleventyComputed:
+  title: "{{ school.name }} Basketball"
+  description: "{{ school.name }} varsity basketball: schedule, results, roster and news, boys and girls."
+---
+{%- set s = school %}
+<div class="shero" style="--bg:{{ s.bg }};--ac:{{ s.ac }}">
+  <img class="ghost" src="/assets/logos/{{ s.id }}.svg" alt="" aria-hidden="true" eleventy:ignore>
+  <div class="in">
+    <a class="back" href="/schools/">&larr; All schools</a>
+    <div class="sh-grid">
+      <div class="sh-txt">
+        <p class="kick">{% if s.priv %}Private school &middot; {% endif %}{% if s.epc %}EPC Monroe division &middot; {% endif %}District XI <span id="shCls">{{ s.cls.B }}</span></p>
+        <h1><span>{{ s.full }}</span><em>{{ s.mascot }}</em></h1>
+        <div class="sh-tabs" role="group" aria-label="Team">
+          <button data-sg="B" aria-pressed="true">Boys varsity</button><button data-sg="G" aria-pressed="false">Girls varsity</button>
+        </div>
+        <div class="hstats" id="shStats"></div>
+        <div class="sh-act"><button data-my="{{ s.id }}" aria-pressed="false" id="myBtn">&#9734; Make this my school</button><button data-share="1">Share this page</button><span class="toast" role="status" id="toast"></span></div>
+      </div>
+      <div class="sh-logo"><img class="die big" src="/assets/logos/{{ s.id }}.svg" alt="{{ s.name }} logo" eleventy:ignore></div>
+    </div>
+  </div>
+</div>
+<div class="sbody" style="--sc:{{ s.bg }}"><div class="in"><div class="scols">
+  <section>
+    <div class="sec-h"><h2 id="seasonH">Boys season</h2><span id="seasonRec"></span></div>
+    <div class="form" id="form" aria-label="Results so far"></div>
+    <ol class="ledger" id="ledger"><li class="loading">Loading the schedule&hellip;</li></ol>
+    <p class="note">Results come from District XI and are shown the same way for every school.</p>
+  </section>
+  <aside>
+    {%- if site.showRosters %}
+    <div class="sec-h"><h2>Roster</h2><span id="rosterCount"></span></div>
+    <ul class="jerseys" id="roster"></ul>
+    <p class="note">From the school's official roster.</p>
+    {%- endif %}
+    <div class="sec-h" style="margin-top:34px"><h2>News</h2></div>
+    {%- set mine = collections.news | bySchool(s.id) %}
+    {%- if mine.length %}<div class="nlist">{% for post in mine %}{% include "news-row.njk" %}{% endfor %}</div>
+    {%- else %}<p class="note">No {{ s.sh }} stories yet this season. Coaches can <a href="{{ site.contactUrl }}">send us a story idea</a>.</p>{% endif %}
+  </aside>
+</div></div></div>
