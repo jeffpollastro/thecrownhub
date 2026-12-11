@@ -7,7 +7,7 @@ layout: base.njk
   <div class="tags" style="margin-top:18px">{% if kind %}<span class="tag">{{ kind }}</span>{% endif %}{% for id in school_tags or [] %}{% set sc = schools | schoolById(id) %}{% if sc %}<a class="tag" href="/schools/{{ sc.slug }}/">{{ sc.sh }}</a>{% endif %}{% endfor %}</div>
   <h1>{{ title }}</h1>
   <p class="by">By {{ author }} &middot; <time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time> &middot; {{ content | readMinutes }} min read</p>
-  {%- if audio %}<div class="listen"><p>Listen to this story{% if audio_voice %} <span>&middot; Read by {{ audio_voice }}</span>{% endif %}</p><audio controls preload="metadata" src="{{ audio }}"></audio></div>{% endif %}
+  {%- if audio %}<div class="listen"><p>Listen to this story{% if audio_voice %} <span>&middot; Read by {{ audio_voice }}</span>{% endif %}</p><audio controls preload="metadata" src="{{ audio | replace(" ", "%20") }}"></audio></div>{% endif %}
   {%- if cover %}<figure class="cov hero-cov"><img src="{{ cover }}" alt="{{ cover_alt }}" loading="eager" sizes="(max-width: 760px) 100vw, 720px">{% if cover_credit %}<figcaption>{{ cover_credit }}</figcaption>{% endif %}</figure>{% endif %}
   <div class="body">{{ content | safe }}</div>
   {%- set yt = youtube | youtubeId %}
