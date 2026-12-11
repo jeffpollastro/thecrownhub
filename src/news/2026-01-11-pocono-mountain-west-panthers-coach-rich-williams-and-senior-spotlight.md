@@ -3,15 +3,20 @@ title: "Pocono Mountain West Panthers: Coach Rich Williams and Senior Spotlight"
 date: 2026-01-11
 draft: false
 kind: Feature
-school_tags: [pmw]
+school_tags:
+  - pmw
 gender: Boys
 cover: /assets/uploads/news/pm-west-2026-cover.png
-cover_alt: Pocono Mountain West Panthers boys basketball, Coach Rich Williams and senior spotlight
+cover_alt: >-
+  Pocono Mountain West Panthers boys basketball, Coach Rich Williams and senior
+  spotlight
 cover_credit: "Header photos: Sirmari.mov and sportzwire"
-summary: Character first, then basketball. How Coach Rich Williams and seniors KJ Coles and Brady Behr built an 11-1 start.
-youtube: ""
+summary: >-
+  Character first, then basketball. How Coach Rich Williams and seniors KJ Coles
+  and Brady Behr built an 11-1 start.
+audio: /assets/uploads/news/Blog - Rich Williams, KJ, Brady.mp3
+author: The Crown Hub
 ---
-
 The Pocono Mountain West boys basketball program isn't just about wins and losses (although they sit alone on the mountain at 11-1 at the time of writing this article), it's about building young men who are prepared for life. At the helm is Head Coach Rich Williams, a 24-year coaching veteran who has dedicated nearly a decade to leading the Panthers varsity squad. This season, seniors KJ Coles and Brady Behr are ready to lead the charge toward a championship run.
 
 We sat down with Coach Williams and two of his senior leaders to learn more about what makes West basketball different.
