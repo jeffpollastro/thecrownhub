@@ -44,6 +44,7 @@ That's your editor from now on. Bookmark it.
 - **Name photos clearly** before uploading if you can: `pv-girls-holiday-tournament.jpg`, not `IMG_4821.jpg`.
 - **Add a short description** (alt text) when the editor asks. One line, like "PV guard driving to the basket." It helps blind readers and search engines.
 - **Video never goes on the site directly.** Upload it to YouTube (the Crown Roots channel, or the school's), then paste the link into the YouTube field.
+- **Audio version (optional):** record yourself or use an AI voice in Descript. Export as **MP3** (mono, 64 to 96 kbps keeps a 10-minute story around 5 to 7 MB), name it like the photos (`pv-girls-holiday-tournament.mp3`), and upload it in the **Audio version** field. Fill in **Audio read by**; if it's an AI voice, say "AI voice" so listeners know. Listen once before publishing to catch mispronounced names.
 - **Only use photos you took or have permission to use.** If a parent or school photographer sent it, credit them at the bottom of the story: "Photo: Jane Smith."
 
 ---

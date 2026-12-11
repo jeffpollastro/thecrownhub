@@ -3,7 +3,7 @@
 media:
   input: src/assets/uploads/news
   output: /assets/uploads/news
-  categories: [image]
+  categories: [image, audio]
 
 content:
   - name: news
@@ -72,6 +72,15 @@ content:
         type: text
       - name: youtube
         label: YouTube link (optional)
+        type: string
+      - name: audio
+        label: Audio version (optional MP3, for example exported from Descript)
+        description: Readers get a player at the top of the story. Export as MP3, mono, 64 to 96 kbps.
+        type: file
+        options:
+          categories: [audio]
+      - name: audio_voice
+        label: Audio read by (for example "Jeff Pollastro" or "AI voice")
         type: string
       - name: author
         label: Written by
