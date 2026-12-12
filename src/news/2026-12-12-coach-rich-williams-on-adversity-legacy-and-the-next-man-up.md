@@ -1,7 +1,7 @@
 ---
 title: Coach Rich Williams on Adversity, Legacy, and the Next Man Up
 date: 2026-12-12
-draft: true
+draft: false
 kind: Feature
 school_tags:
   - pmw
