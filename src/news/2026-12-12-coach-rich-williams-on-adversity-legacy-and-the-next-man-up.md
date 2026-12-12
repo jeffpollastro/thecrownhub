@@ -83,7 +83,7 @@ KJ scored 13 points off the bench in his college debut at Kutztown.
 
 > "He's playing a lot of minutes as a frosh in the PSAC, which is one of the top D2 conferences in the entire country. That in itself is super impressive."
 
-![](/assets/uploads/news/aydin%20smith%20west.jpg)
+![](/assets/uploads/news/Aydin%20Smith.png)
 
 ## "Next Man Up Is Earned, Not Given"
 
@@ -95,7 +95,7 @@ This year, that man is senior Aydin Smith.
 
 On opening night, Aydin hit seven threes, scored 26 points with 5 assists, and was named MVP of the tip-off tournament.
 
-![](/assets/uploads/news/williams%20aponte.jpg)
+![](/assets/uploads/news/Ayden%20Aponte.png)
 
 ## "Learn How to Lead and Do the Difficult"
 
@@ -117,7 +117,7 @@ He knows the cost, because he paid it.
 
 At West, the bar rises with ability. "Talent doesn't get you a pass at West. It in fact makes it much harder on you."
 
-![](/assets/uploads/news/teddy%20stiehler.jpg)
+![](</assets/uploads/news/Stiehler (1).png>)
 
 ## "I Want to See His Name Up on That All-State Banner"
 
