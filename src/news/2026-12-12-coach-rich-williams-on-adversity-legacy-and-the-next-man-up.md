@@ -49,6 +49,8 @@ He doesn't pretend he's over it.
 
 > "I'm still disappointed about it and I still wonder 'what if...'. However, that's life. Unfortunate things will happen and it's how we react to adversity that defines us as humans."
 
+![](/assets/uploads/news/Williams%20and%20Pensyl.png)
+
 ## "Off the Court Stuff Is My Job First"
 
 Coach Williams learned that from his own high school coach, Brad Pensyl, and his wife, Jill.
@@ -58,6 +60,8 @@ Coach Williams learned that from his own high school coach, Brad Pensyl, and his
 He now runs his program the same way.
 
 > "There have been tons of other issues in my previous years where a player needed me as a father figure. Some need it just for a particular tragic or difficult moment in their lives and some need that from me all the time because it may be a role that is absent in their everyday lives. Regardless, we rally as a family... As a team, we spend about 330 days a year with each other in one capacity or another. You show up for one another when you're a family... These are dudes you will hopefully keep in touch with for the rest of your lives."
+
+![](/assets/uploads/news/KJ%20west%20leading%20scorer.png)
 
 ## "The Game Moved Slower for Him"
 
