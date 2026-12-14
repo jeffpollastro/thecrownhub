@@ -52,6 +52,14 @@ module.exports = function (eleventyConfig) {
     const m = String(u || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);
     return m ? m[1] : "";
   });
+  // A YouTube link alone on its own line in a story becomes a video player at that spot.
+  eleventyConfig.addFilter("embedVideos", (html) =>
+    String(html || "").replace(/<p>\s*(?:<a [^>]*href="([^"]+)"[^>]*>[^<]*<\/a>|(https?:\/\/[^\s<]+))\s*<\/p>/g, (whole, href, bare) => {
+      const u = (href || bare || "").replace(/&amp;/g, "&");
+      if (!/youtu\.?be/.test(u)) return whole;
+      const m = u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);
+      return m ? `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" title="Video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : whole;
+    }));
   eleventyConfig.addFilter("head", (arr, n) => (arr || []).slice(0, n));
   eleventyConfig.addFilter("bySchool", (posts, id) => (posts || []).filter((p) => (p.data.school_tags || []).includes(id)));
   eleventyConfig.addFilter("schoolById", (schools, id) => schools.find((s) => s.id === id));
