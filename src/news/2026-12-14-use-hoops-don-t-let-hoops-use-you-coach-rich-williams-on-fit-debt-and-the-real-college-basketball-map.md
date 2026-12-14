@@ -59,6 +59,8 @@ Coach Williams knows that because he lived the other side of it.
 
 > "I learned that from my own personal experience at Wilkes University. I committed to a place where I was not going to have a shot at playing immediately. We were preseason #1 in the country in Sports Illustrated my frosh year. I didn't know any better. I was delusional. I had no business being there. There were other recruiting options I should've jumped on where the roster wasn't full of All-American candidates and D1 transfers. I screwed that up and my mother knew nothing about the process."
 
+His mother didn't know the process, and at 18, neither did he. That research, on fit and on real cost, is the step most families skip. Here's what it looks like for one school on our Crown Top 10, Youngstown State:
+
 [https://youtu.be/bStJ3TPsFmM?si=2ibHna5cvFQ6xv7c](https://youtu.be/bStJ3TPsFmM?si=2ibHna5cvFQ6xv7c)
 
 The season itself was a ride. The cost came after.
