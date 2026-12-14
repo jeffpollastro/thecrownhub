@@ -15,7 +15,11 @@ school_tags:
   - nd
 gender: Both
 cover: /assets/uploads/news/Rich Williams HOOPS.png
+cover_alt: Use Hoops. Don't Let Hoops Use You.
 cover_credit: The Crown Hub
+summary: >-
+  Coach Rich Williams on the real college basketball landscape, why fit beats
+  the Division I dream, and how families can avoid "life-changing debt."
 author: The Crown Hub
 ---
 Almost every family with a talented player pictures the same thing: a Division I offer. Pocono Mountain West head coach Rich Williams has spent 15 years steering his players toward something he thinks matters more, the right fit at the right price.
