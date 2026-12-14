@@ -24,6 +24,10 @@ He learned that the hard way, at 18, and paid for it.
 
 We asked Coach Williams what he tells players who all dream of Division I. His first words were, "I could write a book about this question..." Here's a good start on it.
 
+*Why we're sharing this: Crown Roots Foundation works with Pocono Mountain students and families on the same two questions Coach Williams asks for his players: where will a student fit, and what will college really cost? Our College Database is free for every family, and our Crown Top 10 lists colleges our students can get into and afford, built from each school's own net price calculator.*
+
+[https://youtu.be/ZyrKRbHhiL8?si=0mIdcFIr\_wqV-9Jb](https://youtu.be/ZyrKRbHhiL8?si=0mIdcFIr_wqV-9Jb)
+
 ## "You Need to Go to the Minor Leagues First"
 
 > "Other than the Top 100 players in the country (some would say the Top 50), you're no longer jumping from HS right to D1. Heck, it's very hard to go straight to D2 now. And if a family thinks their child is, they just simply aren't paying attention and/or are totally uneducated on the current college basketball landscape. The transfer portal dictates everything right now. To put it in a baseball sense, you need to go to the 'minor' leagues first now. Prove you can play vs. grown men and then opportunities at the D1 level could arise."
@@ -49,6 +53,8 @@ When a West player has a chance to play in college, Coach Williams says fit is a
 Coach Williams knows that because he lived the other side of it.
 
 > "I learned that from my own personal experience at Wilkes University. I committed to a place where I was not going to have a shot at playing immediately. We were preseason #1 in the country in Sports Illustrated my frosh year. I didn't know any better. I was delusional. I had no business being there. There were other recruiting options I should've jumped on where the roster wasn't full of All-American candidates and D1 transfers. I screwed that up and my mother knew nothing about the process."
+
+[https://youtu.be/bStJ3TPsFmM?si=2ibHna5cvFQ6xv7c](https://youtu.be/bStJ3TPsFmM?si=2ibHna5cvFQ6xv7c)
 
 The season itself was a ride. The cost came after.
 
@@ -77,3 +83,5 @@ Then he turned to the part families control.
 Last year's West seniors show what the other path looks like. All five went on to college. KJ Coles is at Kutztown on an athletic scholarship. Nate Cruz and Tru Godwin are playing at Penn State Hazleton. And two of the five, Brady Behr and Marving Dienhoue, earned full academic scholarships to East Stroudsburg University.
 
 Basketball opened doors for that class. Their grades opened the rest.
+
+*About Crown Roots Foundation: Crown Roots Foundation is a 501(c)(3) public charity that shows Pocono Mountain youth how big the world really is, and gives them the information, mentorship, and experiences to get there. Through our UNITED program, Crown Roots mentors and advisors work with students and families on academics, college applications, financial aid, and campus visits. In October 2026, seven UNITED students visited Youngstown State University. Explore the free College Database and the Crown Top 10 at [crownroots.org](http://crownroots.org).*
