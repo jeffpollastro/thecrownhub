@@ -4,7 +4,7 @@ title: >-
   the Real College Basketball Map
 date: 2026-12-14
 draft: false
-kind: Feature
+kind: Next level
 school_tags:
   - pmw
   - esn
