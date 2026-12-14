@@ -3,7 +3,7 @@ title: >-
   "Use Hoops. Don't Let Hoops Use You." Coach Rich Williams on Fit, Debt, and
   the Real College Basketball Map
 date: 2026-12-14
-draft: true
+draft: false
 kind: Feature
 school_tags:
   - pmw
