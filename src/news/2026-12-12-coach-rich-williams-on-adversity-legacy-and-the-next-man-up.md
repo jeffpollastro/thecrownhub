@@ -157,4 +157,4 @@ When we asked what people should watch for that won't show up in the box score, 
 
 A coach who learned what family means from the Pensyls now runs a program where former players text every week and come home whenever they can. The scoreboard will say what it says in February. The rest is already being handed down.
 
-*Coach Williams also talked with us about college recruiting, fit, and debt, drawing on his own playing days at Wilkes. Read it here: "Use Hoops. Don't Let Hoops Use You."*
+*Coach Williams also talked with us about college recruiting, fit, and debt, drawing on his own playing days at Wilkes. Read it here: "[Use Hoops. Don't Let Hoops Use You."](https://thecrownhub.org/news/use-hoops-don-t-let-hoops-use-you-coach-rich-williams-on-fit-debt-and-the-real-college-basketball-map/)*
