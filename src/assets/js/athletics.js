@@ -28,16 +28,18 @@ SCH.forEach((s) => {
 });
 function norm(n) { return String(n || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
 const EPC_OUT = new Set(CFG.epcOutside.map(norm));
+const OPP_LOGO = {};
+Object.entries(CFG.opponentLogos || {}).forEach(([n, slug]) => (OPP_LOGO[norm(n)] = BASE + "assets/logos/opponents/" + slug + ".svg"));
 const NONCONF = new Set(CFG.nonConferenceGames.map((l) => { const [d, id, ...o] = l.trim().split(/\s+/); return d + "|" + id + "|" + norm(o.join(" ")); }));
 
-// Outside opponents get a plain monogram, never a logo or a school page
+// Outside opponents get their logo when we have one (src/_data/opponents.js), else a plain monogram; never a school page
 function outside(name) {
   const id = "x:" + norm(name);
   if (!S[id]) {
     const clean = String(name).replace(/\s*\(.*?\)\s*/g, " ").trim();
     const words = clean.split(/[\s-]+/).filter((w) => /^[A-Z]/.test(w));
     const ab = words.length > 1 ? words.slice(0, 3).map((w) => w[0]).join("") : clean.slice(0, 3).toUpperCase();
-    S[id] = { id, out: 1, epc: EPC_OUT.has(norm(name)) ? 1 : 0, pl: clean, sh: clean, m: clean, full: clean, name: clean, ab };
+    S[id] = { id, out: 1, epc: EPC_OUT.has(norm(name)) ? 1 : 0, pl: clean, sh: clean, m: clean, full: clean, name: clean, ab, logo: OPP_LOGO[norm(clean)] };
   }
   return id;
 }
