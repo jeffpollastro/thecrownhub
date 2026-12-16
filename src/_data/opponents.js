@@ -3,6 +3,7 @@
 // Logos come from each school's own website, traced to SVG; used only to identify the team.
 // Mascots were checked against the schools' own sites, not SportzWire. A school without an entry keeps its monogram.
 module.exports = {
+  "Allentown Central Catholic": "allentown-central-catholic",
   "Bangor": "bangor",
   "Bethlehem Catholic": "bethlehem-catholic",
   "Catasauqua": "catasauqua",
@@ -22,5 +23,6 @@ module.exports = {
   "Pen Argyl": "pen-argyl",
   "Wallenpaupack": "wallenpaupack",
   "Whitehall": "whitehall",
+  "William Allen": "william-allen",
   "Wilson Area": "wilson"
 };
