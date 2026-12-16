@@ -23,6 +23,7 @@
 require('dotenv').config();
 const cheerio = require('cheerio');
 const teams   = require('./team-config');
+const { sameOpponent } = require('./dxi');
 
 const SUPABASE_URL      = process.env.SUPABASE_URL;
 const SUPABASE_KEY      = process.env.SUPABASE_ANON_KEY;
@@ -157,6 +158,22 @@ async function scrapeTeam(team, season) {
 
 // ── Supabase ──────────────────────────────────────────────────────────────────
 
+// A game District XI already added under its own spelling ("Notre Dame of Green Pond")
+// must not come back as a second row under ours ("Notre Dame-Green Pond"): the upsert key
+// includes the opponent's name, so reuse the spelling already stored for that day.
+async function matchExistingSpelling(team, season, rows) {
+  if (!rows.length) return;
+  const url = `${SUPABASE_URL}/rest/v1/schedules?select=game_date,opponent` +
+    `&team_id=eq.${team.team_id}&season=eq.${encodeURIComponent(season)}`;
+  const res = await fetch(url, { headers: { apikey: SUPABASE_WRITE_KEY, Authorization: `Bearer ${SUPABASE_WRITE_KEY}` } });
+  if (!res.ok) throw new Error(`Supabase read failed (${res.status}): ${await res.text()}`);
+  const stored = await res.json();
+  for (const r of rows) {
+    const twin = stored.find(x => x.game_date === r.game_date && x.opponent !== r.opponent && sameOpponent(x.opponent, r.opponent));
+    if (twin) r.opponent = twin.opponent;
+  }
+}
+
 async function upsertGames(rows) {
   if (!rows.length) return;
   const res = await fetch(
@@ -194,6 +211,7 @@ async function syncSeason(season) {
           console.log('      Sample:', JSON.stringify(rows[0], null, 6));
         }
       } else {
+        await matchExistingSpelling(team, season, rows);
         await upsertGames(rows);
         totalGames += rows.length;
         console.log(`${rows.length} games synced.`);
