@@ -24,7 +24,6 @@ module.exports = {
   "Minisink Valley": "minisink-valley",
   "Moravian Academy": "moravian-academy",
   "Nazareth": "nazareth",
-  "North Pocono": "north-pocono",
   "Northampton": "northampton",
   "Northern Lehigh": "northern-lehigh",
   "Palmerton": "palmerton",
