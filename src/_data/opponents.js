@@ -1,28 +1,47 @@
 // Outside opponents that have a logo file in src/assets/logos/opponents/<slug>.svg.
 // Key: the opponent name as it appears in the schedules (anything in parentheses is ignored).
-// Logos come from each school's own website, traced to SVG; used only to identify the team.
+// Logos come from each school's own website (or were supplied by Jeff), traced to SVG; used only to identify the team.
 // Mascots were checked against the schools' own sites, not SportzWire. A school without an entry keeps its monogram.
 module.exports = {
+  "Abington Heights": "abington-heights",
   "Allentown Central Catholic": "allentown-central-catholic",
   "Bangor": "bangor",
+  "Belvidere": "belvidere",
   "Bethlehem Catholic": "bethlehem-catholic",
+  "Bethlehem Christian": "bethlehem-christian",
   "Catasauqua": "catasauqua",
+  "Dallas": "dallas",
   "Delaware Valley": "delaware-valley",
   "Dieruff": "dieruff",
   "Easton": "easton",
   "Emmaus": "emmaus",
   "Freedom": "freedom",
   "Honesdale": "honesdale",
+  "Lehighton": "lehighton",
   "Liberty": "liberty",
+  "Lincoln Leadership": "lincoln-leadership",
+  "Mahanoy": "mahanoy",
+  "Minisink Valley": "minisink-valley",
   "Moravian Academy": "moravian-academy",
   "Nazareth": "nazareth",
+  "North Pocono": "north-pocono",
   "Northampton": "northampton",
   "Northern Lehigh": "northern-lehigh",
   "Palmerton": "palmerton",
+  "Panther Valley": "panther-valley",
   "Parkland": "parkland",
   "Pen Argyl": "pen-argyl",
+  "Pittston Area": "pittston-area",
+  "Pottsville": "pottsville",
+  "Salem Christian": "salem-christian",
+  "Samuel Fels": "samuel-fels",
+  "Saucon Valley": "saucon-valley",
+  "Scranton Prep": "scranton-prep",
+  "Tamaqua": "tamaqua",
   "Wallenpaupack": "wallenpaupack",
+  "Weatherly": "weatherly",
   "Whitehall": "whitehall",
+  "Wilkes-Barre Area": "wilkes-barre-area",
   "William Allen": "william-allen",
   "Wilson Area": "wilson"
 };
