@@ -43,6 +43,7 @@ module.exports = {
   "Salem Christian": "salem-christian",
   "Samuel Fels": "samuel-fels",
   "Saucon Valley": "saucon-valley",
+  "Scranton": "scranton",
   "Scranton Prep": "scranton-prep",
   "Southern Lehigh": "southern-lehigh",
   "Tamaqua": "tamaqua",
