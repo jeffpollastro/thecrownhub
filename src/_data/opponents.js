@@ -20,6 +20,7 @@ module.exports = {
   "Holy Redeemer": "holy-redeemer",
   "Honesdale": "honesdale",
   "Jim Thorpe": "jim-thorpe",
+  "Lehigh Christian": "lehigh-christian",
   "Lehigh Valley Academy": "lehigh-valley-academy",
   "Lehighton": "lehighton",
   "Liberty": "liberty",
