@@ -21,6 +21,7 @@
 //   4. Run: node sync-schedules.js             (live sync)
 
 require('dotenv').config();
+const { withRetry, warn } = require('./retry');
 const cheerio = require('cheerio');
 const teams   = require('./team-config');
 const { sameOpponent } = require('./dxi');
@@ -80,13 +81,22 @@ async function scrapeTeam(team, season) {
   // Build the season-specific URL by replacing the season segment
   const url = team.url.replace(/\/season\/[^/]+$/, `/season/${season}`);
 
-  const res = await fetch(url, {
-    headers: {
-      'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'
+  // LehighValleyLive often times out for GitHub's servers; try up to 3 times.
+  // A 404 means the page isn't posted, so that one isn't retried.
+  const res = await withRetry(async () => {
+    const r = await fetch(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'
+      },
+      signal: AbortSignal.timeout(30000)
+    });
+    if (!r.ok) {
+      const err = new Error(`HTTP ${r.status} for ${url}`);
+      if (r.status === 404) err.noRetry = true;
+      throw err;
     }
+    return r;
   });
-
-  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
 
   const html = await res.text();
   if (html.length < 500) throw new Error(`Empty response — season ${season} may not exist for this team`);
@@ -204,7 +214,13 @@ async function syncSeason(season) {
   for (const team of teams) {
     process.stdout.write(`    ${team.school} (${team.gender})... `);
     try {
-      const rows = await scrapeTeam(team, season);
+      let rows;
+      try {
+        rows = await scrapeTeam(team, season);
+      } catch (err) {
+        err.sourceError = true;   // LehighValleyLive didn't answer; nothing was written
+        throw err;
+      }
       if (DRY_RUN) {
         console.log(`${rows.length} games found (not written).`);
         if (rows.length > 0 && season === SEASON) {
@@ -218,7 +234,7 @@ async function syncSeason(season) {
       }
     } catch (err) {
       console.log(`FAILED — ${err.message}`);
-      errors.push({ team: `${team.school} (${team.gender})`, error: err.message });
+      errors.push({ team: `${team.school} (${team.gender})`, error: err.message, sourceError: !!err.sourceError });
     }
   }
 
@@ -263,7 +279,15 @@ async function main() {
   if (allErrors.length) {
     console.log('\nErrors encountered:');
     allErrors.forEach(e => console.log(`  - ${e.team}: ${e.error}`));
-    if (!DRY_RUN) process.exit(1);
+    // Only a failed write to Supabase fails the run. If LehighValleyLive just didn't
+    // answer, the run passes with a warning: District XI scores still go in next,
+    // and the next run tries LehighValleyLive again.
+    const writeErrors = allErrors.filter(e => !e.sourceError);
+    if (writeErrors.length) {
+      if (!DRY_RUN) process.exit(1);
+    } else {
+      warn(`LehighValleyLive did not answer for ${allErrors.length} of ${teams.length} teams. Game times and new schedule changes wait for the next run.`);
+    }
   } else {
     console.log('');
   }

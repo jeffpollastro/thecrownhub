@@ -4,6 +4,7 @@
 // sync-scores.js. District XI wins over every other website for scores and
 // schedules. Research: ../Research_Score_Sources_2026-12-06.md
 
+const { withRetry } = require('./retry');
 const cheerio = require('cheerio');
 
 const DXI_BASE = 'https://powerranking.gimpsoftware.com/Schedules.php';
@@ -49,7 +50,13 @@ async function fetchDxiTeam(team, season) {
   const year   = season.split('-')[1];   // winter 2026-2027 is filed under 2027
   const url    = `${DXI_BASE}?sport=${encodeURIComponent(sport)}&school=${encodeURIComponent(school)}&season=Winter&year=${year}`;
 
-  const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (Crown Hub score sync)' } });
+  // District XI sometimes sends GitHub's servers an empty page, so an empty
+  // result is retried too before it counts as "no games".
+  return withRetry(() => readDxiPage(url, school));
+}
+
+async function readDxiPage(url, school) {
+  const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (Crown Hub score sync)' }, signal: AbortSignal.timeout(30000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const $ = cheerio.load(await res.text());
 

@@ -20,6 +20,7 @@
 //   node sync-scores.js --season 2025-2026   — a specific season
 
 require('dotenv').config();
+const { warn } = require('./retry');
 const teams = require('./team-config');
 const { resolveSeason } = require('./season');
 const { fetchDxiTeam, sameOpponent, ourTeamFor } = require('./dxi');
@@ -163,7 +164,10 @@ async function main() {
   if (errors.length) list('Errors', errors);
   console.log(`${unchanged} games already matched District XI.`);
   console.log(DRY_RUN ? 'Nothing was changed.\n' : 'Done.\n');
-  if (errors.length || failed.length) process.exitCode = 1;
+  // A failed write fails the run. District XI not answering only warns: nothing
+  // was changed, and the next run tries again.
+  if (errors.length) process.exitCode = 1;
+  else if (failed.length) warn(`District XI did not answer for ${failed.length} teams. Their scores wait for the next run.`);
 }
 
 main().catch(err => {
