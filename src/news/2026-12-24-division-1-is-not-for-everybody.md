@@ -8,9 +8,14 @@ school_tags:
 gender: Both
 cover: /assets/uploads/news/D1 Is Not For Everyone Header (1).png
 cover_alt: D1 Is Not For Everyone
+summary: >-
+  Wayne Jones has spent almost 40 years coaching youth, high school, and college
+  players, and he has seen the right fit matter more than the name on the
+  jersey. Division 1 is not for everybody. Here's how he helps families find the
+  school that is.
 author: Wayne Jones, Executive Director
 ---
-In his song Hollywood, with Beyoncé, Jay-Z talks about how fame pulls you in and what it can cost you. People warn you that it takes a strong heart, and that it can turn the people who say they love you into people you barely know. Hollywood isn’t for everybody.
+In his song "Hollywood," with Beyoncé, Jay-Z talks about how fame pulls you in and what it can cost you. People warn you that it takes a strong heart, and that it can turn the people who say they love you into people you barely know. Hollywood isn’t for everybody.
 
 I see the same thing in basketball and recruiting. The offers, the rankings and the attention can feel like fame to a 17-year-old, and it’s easy to chase the biggest name. When the attention moves on to the next kid, some of the people who were around for the hype move on with it. That’s why I’ve been saying for years: Division 1 is not for everybody.
 
@@ -30,6 +35,8 @@ I ended up coaching at NYIT myself for seven years, worked my way up to associat
 
 ![](/assets/uploads/news/Wayne%20NYIT.png)
 
+*Photos from NYIT from 2013-14*
+
 Just about every high school player I’ve worked with has gone on to college, and more than 50 have played in college or professionally. Some went straight to a big program. Others started at a community college, moved on to a four-year school, and went on to play professionally overseas. Every one of those paths worked, because it fit the kid.
 
 ![](/assets/uploads/news/Kiaya%20and%20Keshawn.jpg)
@@ -38,9 +45,11 @@ My own kids found their fits too. My son, Keshawn, went to Youngstown State In O
 
 So when a family asks me whether their kid can play Division 1, I ask different questions. What do they want to study? What do they want to get out of playing? are they committed consistently; academically, physically, mentally...socially. Where will they grow into their NEXT opportunity after college? Where will they graduate debt free?. Where will they have the most opportunities for success.
 
-The best way to answer those questions is to stand on a campus and walk it. Go into the departments of academics of interest and see if they love your potential as much as YOU need them to. Ask questions like YOU are recruiting them. That’s why Jeff Pollastro and I started the Crown Roots Foundation in 2025. We help students across the Pocono Mountain area with grades and records, college applications, the FAFSA, financial aid and scholarships, mentoring, and campus visits. In October, seven of our students visited Youngstown State, in Youngstown, Ohio.
+![](/assets/uploads/news/Wayne%20and%20Jeff.png)
 
-A campus visit requires a chaperone, transportation and food, and that’s what a gift to Crown Roots pays for. So help a student find the school that fits at crownroots.org.
+The best way to answer those questions is to stand on a campus and walk it. Go into the departments of academics of interest and see if they love your potential as much as YOU need them to. Ask questions like YOU are recruiting them. That’s why Jeff Pollastro and I started the [Crown Roots Foundation](https://crownroots.org/) in 2025. We help students across the Pocono Mountain area with grades and records, college applications, the FAFSA, financial aid and scholarships, mentoring, and campus visits. In October, seven of our students visited Youngstown State, in Youngstown, Ohio.
+
+A campus visit requires a chaperone, transportation and food, and that’s what a gift to Crown Roots pays for. So help a student find the school that fits at [crownroots.org](https://thecrownhub.org).
 
 Wayne Jones  
 Executive Director, Crown Roots Foundation
