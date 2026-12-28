@@ -14,6 +14,7 @@ summary: >-
   jersey. Division 1 is not for everybody. Here's how he helps families find the
   school that is.
 audio: /assets/uploads/news/FINAL D1 Blog - Full Audio.mp3
+audio_voice: Wayne Jones, Executive Director
 author: Wayne Jones, Executive Director
 ---
 In his song "Hollywood," with Beyoncé, Jay-Z talks about how fame pulls you in and what it can cost you. People warn you that it takes a strong heart, and that it can turn the people who say they love you into people you barely know. Hollywood isn’t for everybody.
