@@ -21,6 +21,7 @@ summary: >-
   Coach Rich Williams on the real college basketball landscape, why fit beats
   the Division I dream, and how families can avoid "life-changing debt."
 audio: /assets/uploads/news/Use Hoops, Don’t Let Hoops Use You.mp3
+audio_voice: Jeff Pollastro, Co-Founder
 author: The Crown Hub
 ---
 Almost every family with a talented player pictures the same thing: a Division I offer. Pocono Mountain West head coach Rich Williams has spent 15 years steering his players toward something he thinks matters more, the right fit at the right price.
