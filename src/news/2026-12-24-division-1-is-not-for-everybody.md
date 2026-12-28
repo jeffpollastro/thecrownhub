@@ -19,7 +19,7 @@ author: Wayne Jones, Executive Director
 ---
 In his song Hollywood, with Beyoncé, Jay-Z talks about how fame pulls you in and what it can cost you. People warn you that it takes a strong heart, and that it can turn the people who say they love you into people you barely know. Hollywood isn’t for everybody.
 
-I’m Wayne Jones, executive director of the Crown Roots Foundation, and I’ve coached youth, high school and college basketball for almost 40 years.
+I’m Wayne Jones, executive director of the [Crown Roots Foundation](https://crownroots.org/), and I’ve coached youth, high school and college basketball for almost 40 years.
 
 I see similarities in basketball and recruiting. The offers, the rankings and the attention can feel like fame to a 17-year-old high school student. Hey, I get it… it’s easy to chase the biggest name. But, when the attention moves on to the next kid, some of the people who were around for the hype move on with it. That’s what I’ve been saying for years: Division 1 is not for everybody.
 
@@ -43,7 +43,7 @@ Just about every high school player I’ve worked with has gone on to college, a
 
 ![](/assets/uploads/news/Kiaya%20and%20Keshawn.jpg)
 
-My own kids found their fits too. My son, Keshawn, went to Youngstown State University in Ohio with a full academic scholarship, studied Civil and Mechanical Engineering, and is an engineer at a global company today. My daughter Kiaya went to the University of Notre Dame with two full rides, one as a Gates Scholar and one a university academic scholarship, and she works in Product Development and Community Relations for a large global company. Both were very good high school athletes and, even more importantly, intentional academic students.  
+My own kids found their fits too. My son, Keshawn, went to [Youngstown State University](https://ysu.edu/) in Ohio with a full academic scholarship, studied [Civil and Mechanical Engineering](https://ysu.edu/academics/college-science-technology-engineering-and-mathematics), and is an engineer at a global company today. My daughter Kiaya went to the [University of Notre Dame](https://www.nd.edu/) with two full rides, one as a [Gates Scholar](https://www.thegatesscholarship.org/) and one a university academic scholarship, and she works in Product Development and Community Relations for a large global company. Both were very good high school athletes and, even more importantly, intentional academic students.  
 
 So when a family asks me whether their kid can play Division 1, I ask different questions. What do they want to study?  What do they want to get out of playing? Are they committed consistently; academically, physically, mentally...socially?  Where will they grow into their next opportunity after college? Where will they graduate debt free? Where will they have the most opportunities for success?
 
