@@ -1,7 +1,7 @@
 ---
 title: Division 1 Is Not for Everybody
 date: 2026-12-23
-draft: true
+draft: false
 kind: Next level
 school_tags:
   - pme
