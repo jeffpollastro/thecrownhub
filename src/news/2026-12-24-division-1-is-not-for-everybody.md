@@ -43,7 +43,7 @@ Just about every high school player I’ve worked with has gone on to college, a
 
 ![](/assets/uploads/news/Kiaya%20and%20Keshawn.jpg)
 
-My own kids found their fits too. My son, Keshawn, went to Youngstown State In Ohio on over a full scholarship and is an engineer at a global company today. My Daughter Kiaya went to Notre Dame on 2 full rides (Gates Scholar and University Scholarship) and works in community relations for a large global company. Both were very good high school athletes and ***intentional academic students***.
+My own kids found their fits too. My son, Keshawn, went to Youngstown State In Ohio on over a full scholarship and is an engineer at a global company today. My Daughter Kiaya went to Notre Dame on 2 full rides (Gates Scholar and University Scholarship) and works in community relations for a large global company. Both were very good high school athletes
 
 So when a family asks me whether their kid can play Division 1, I ask different questions. What do they want to study? What do they want to get out of playing? are they committed consistently; academically, physically, mentally...socially. Where will they grow into their NEXT opportunity after college? Where will they graduate debt free?. Where will they have the most opportunities for success.
 
